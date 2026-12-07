@@ -1,0 +1,87 @@
+# Internship Database conversion tools
+
+This project converts the university's existing internship HTML into JSON and an editable Excel workbook, then imports workbook edits and generates updated HTML. The source file `input/original.html` is read-only for these commands and is never overwritten.
+
+## Setup
+
+Install Node.js 20.18.1 or newer, then from this folder run:
+
+```sh
+npm install
+npm run parse
+```
+
+The `xlsx` dependency is installed from SheetJS's official CDN distribution because the npm registry version is outdated.
+
+`npm run parse` writes the complete parsed data to `data/internships.json`. Review its summary and warnings before editing. The importer and generator refuse invalid IDs, missing organization names, or unknown category assignments.
+
+## Browser publisher
+
+Start the local upload page from this folder:
+
+```sh
+npm run web
+```
+
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000), drop or browse for the edited `.xlsx` workbook, then choose **Generate HTML**. Review the record and warning summary, and copy the result into the website editor or download `internship-listings.html`. The uploaded workbook must include the **Internships**, **Categories**, and **HTML Backup** worksheets created by `npm run export`. Uploads are processed in memory, limited to 15 MB, and not saved to disk. The server listens on the local machine only; stop it with Ctrl+C.
+
+## Typical workflow
+
+### First conversion
+
+```sh
+npm run parse
+npm run export
+```
+
+This creates `data/internships.json` and `output/internships.xlsx`.
+
+### Edit and publish
+
+1. Edit the **Internships** worksheet. Keep IDs unchanged; new entries should have a blank ID. Category codes are comma-separated values such as `cat8, cat14`.
+2. Empty field cells mean no information. **Missing Fields** lists the fields that were empty when the workbook was exported.
+3. Use **Action = Delete** to explicitly remove an entry. If an ID row is simply removed, import restores it from **HTML Backup** and reports that it was retained.
+4. Do not edit the **HTML Backup** sheet. It holds original panels, field baselines, and the Base64-chunked original page template required for exact round-tripping.
+5. Run:
+
+```sh
+npm run import
+npm run generate
+```
+
+The importer matches existing records by ID, preserves the original HTML for unchanged fields, safely escapes edited text, retains untouched hyperlinks/formatting, and reports new/deleted/missing rows. The generator writes `output/updated.html`, retaining the original filter and grid structure, then checks the generated panel count.
+
+### Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run parse` | Reads `input/original.html`; writes `data/internships.json`. |
+| `npm run export` | Converts the current JSON to `output/internships.xlsx`. |
+| `npm run import` | Imports `output/internships.xlsx` into `data/internships.json`. |
+| `npm run generate` | Validates JSON and writes `output/updated.html`. |
+| `npm run web` | Starts the local browser-based workbook uploader and HTML publisher at `http://127.0.0.1:3000`. |
+| `npm run all` | Runs parse, export, import, then generate as a fresh end-to-end pass. **Do not use it to process an already edited workbook**: parse/export intentionally recreate their outputs from the original source. |
+| `npm run fixture` | Selects real edge-case entries from the parsed JSON and writes `test/fixture.json`. |
+| `npm test` | Runs a fixture-based Excel/HTML round-trip test. |
+
+Use the optional input/output path arguments for individual scripts when you need to test copies instead of the default project files, for example `node scripts/html-to-json.js input\copy.html data\copy.json`.
+
+## Data preservation and validation
+
+The JSON stores category definitions, stable IDs, category codes, editable text and structured HTML nodes for standard fields, unrecognized rows, current and original panel HTML, and the complete original page template. Hyperlinks, mail links, formatting, and university file references such as `{{f:31450863}}` remain in the original HTML and are retained unless that specific field is edited.
+
+The workbook contains **Internships**, **Categories**, and **HTML Backup** worksheets. Missing source values are shown in **Missing Fields** rather than replaced with invented data. The compensation column has a dropdown for common values, but free-form source text remains supported.
+
+Each conversion reports counts and warnings for malformed/missing links, missing website URLs, nonstandard panel layouts, unknown categories, and record counts. Generation stops on serious data errors or if the final HTML panel count differs from the JSON record count.
+
+## Tests
+
+After parsing the source, create the small real-entry fixture and run the test:
+
+```sh
+npm run parse
+npm run fixture
+npm test
+```
+
+The fixture includes records covering missing compensation, multiple links/paragraphs, and university file references. Tests edit a field, explicitly delete a record, add a new record, and verify that untouched HTML and links survive.

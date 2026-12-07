@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 1,
+  "source": "test fixture selected from original.html",
+  "pageHtml": "<table style=\"/*! padding-top: 1em; */margin-top: 1.5em;\" data-utrans=\"utransform-grid-filter-select\"><caption>Choose the field you'd like to intern for:</caption>\n<tbody>\n<tr>\n<th scope=\"col\" data-utrans=\"utrans-instruction\">&nbsp;</th>\n<th scope=\"col\" data-utrans=\"utrans-instruction\">&nbsp;</th>\n</tr>\n<tr>\n<td>show-all</td>\n<td>Show All</td>\n</tr>\n<tr>\n<td>cat1</td>\n<td>Anthropology</td>\n</tr>\n<tr>\n<td>cat2</td>\n<td>Criminology&nbsp;</td>\n</tr>\n<tr>\n<td>cat3</td>\n<td>Economics</td>\n</tr>\n<tr>\n<td>cat4</td>\n<td>Family and Consumer Studies</td>\n</tr>\n<tr>\n<td>cat5</td>\n<td>Financial Planning</td>\n</tr>\n<tr>\n<td>cat6</td>\n<td>Geography</td>\n</tr>\n<tr>\n<td>cat7</td>\n<td>GIS</td>\n</tr>\n<tr>\n<td>cat8</td>\n<td>Health, Society, and Policy&nbsp;</td>\n</tr>\n<tr>\n<td>cat9</td>\n<td>Political Science&nbsp;</td>\n</tr>\n<tr>\n<td>cat10</td>\n<td>Psychology&nbsp;</td>\n</tr>\n<tr>\n<td>cat12</td>\n<td>Psychology (Clinical)</td>\n</tr>\n<tr>\n<td>cat11</td>\n<td>Sociology&nbsp;</td>\n</tr>\n<tr>\n<td>cat13</td>\n<td>Sociology (Diversity)</td>\n</tr>\n<tr>\n<td>cat14</td>\n<td>Online/Remote</td>\n</tr>\n<tr>\n<td>cat15</td>\n<td>Opportunity with both Hinckley and CSBS</td>\n</tr>\n<tr>\n<td>cat16</td>\n<td>Marketing</td>\n</tr>\n<tr>\n<td>cat17</td>\n<td>Forensics</td>\n</tr>\n<tr>\n<td>cat18</td>\n<td>New</td>\n</tr>\n<tr>\n<td>cat19</td>\n<td>Paid</td>\n</tr>\n<tr>\n<td>cat20</td>\n<td>Unpaid</td>\n</tr>\n</tbody>\n</table><table data-utrans=\"utransform-grid-filter\"><caption>&nbsp;</caption><tbody><tr><td><table class=\"has-filter\" data-utrans=\"utransform-panel\"><caption>&nbsp;</caption>\n<tbody>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-filter-terms\"><strong>cat11 cat4&nbsp;</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-instruction inst-panel-default\">&nbsp;</td>\n</tr>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-panel-options\"><strong>light-gray</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-edit\" title=\"Enter the panel content here.\">\n<h2 id=\"h_16372337236391776265842622\" class=\"h4\"><strong><a href=\"https://www.alphahomehealthandhospice.com/\" target=\"_blank\" rel=\"noopener\">Alpha Home Health and Hospice</a></strong></h2>\n<table class=\"uu-table\">\n<tbody>\n<tr>\n<td style=\"width: 25%;\"><strong>Internship(s) Available:</strong></td>\n<td>Hospice Intern</td>\n</tr>\n<tr>\n<td>\n<p><strong>Responsibilities:</strong></p>\n</td>\n<td>Inquire with contact person for more information.</td>\n</tr>\n<tr>\n<td><strong>Training:</strong></td>\n<td>12 hour training provided on-site.</td>\n</tr>\n<tr>\n<td><strong>Address:</strong></td>\n<td>Holladay, UT</td>\n</tr>\n<tr>\n<td><strong>Contact:</strong></td>\n<td><a href=\"mailto:aruiz.alpha@gmail.com?subject=Alpha%20Home%20Health%20and%20Hospice%20Internship\">For more information email Angelica ablout Alpha Home and health</a>&nbsp;</td>\n</tr>\n</tbody>\n</table>\n</td>\n</tr>\n</tbody>\n</table></td></tr><tr><td>&nbsp;</td></tr><tr><td><table class=\"has-filter\" data-utrans=\"utransform-panel\"><caption>&nbsp;</caption>\n<tbody>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-filter-terms\"><strong>cat4 cat8 cat11 cat14 cat20</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-instruction inst-panel-default\">&nbsp;</td>\n</tr>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-panel-options\"><strong>light-gray</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-edit\" title=\"Enter the panel content here.\">\n<h2 class=\"h4\"><strong><a href=\"https://www.redcross.org/local/utah.html\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAH&nbsp;</a></strong></h2>\n<table class=\"uu-table\">\n<tbody>\n<tr>\n<td style=\"width: 25%;\"><strong>Internship(s) Available:</strong></td>\n<td>\n<p><a href=\"https://volunteerconnection.redcross.org/?nd=intake&organization_id=8483\">Various AMERICAN RED CROSS OF UTAH positions</a>; <a href=\"{{f:31450863}}\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAHFundraising Administrative Intern</a></p>\n<p><a href=\"{{f:31450861}}\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAH Fundraising Data and Salesforce Intern</a></p>\n<p><a href=\"{{f:31450862}}\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAH Fundraising Stewardship Intern&nbsp;</a></p>\n</td>\n</tr>\n<tr>\n<td>\n<p><strong>Responsibilities:</strong></p>\n</td>\n<td>See internship descriptions for details.&nbsp; We have numerous internships available each semester for students. These include working with our disaster team, our operations team, our volunteer services team, our biomedical team and even our executive director and board. I will help you tailor an internship to fit your needs. We have 100% virtual roles in disaster recovery and casework, to fully in-person roles delivering blood to hospitals and many hybrid roles, with some in-person and some online. To apply email Julie at the address above and have a screening interview to find whatever you are looking for!</td>\n</tr>\n<tr>\n<td><strong>Training:</strong></td>\n<td>Provided on-site&nbsp;</td>\n</tr>\n<tr>\n<td><strong>Compensation:</strong></td>\n<td>Unpaid</td>\n</tr>\n<tr>\n<td><strong>Address:</strong></td>\n<td>\n<div class=\"address\">6616 S. 900 E.</div>\n<div class=\"city-state-zip\">Murray, UT 84121</div>\n</td>\n</tr>\n<tr>\n<td><strong>Contact:</strong></td>\n<td><a href=\"mailto:julie.schwartz@redcross.org&nbsp;?subject=American%20Red%20Cross%20of%20Utah%20Internship\">Send resume and cover letter to Julie Schwartz for the AMERICAN RED CROSS OF UTAH Internship</a> &nbsp;</td>\n</tr>\n</tbody>\n</table>\n</td>\n</tr>\n</tbody>\n</table></td></tr><tr><td>&nbsp;</td></tr><tr><td><table class=\"has-filter\" data-utrans=\"utransform-panel\"><caption>&nbsp;</caption>\n<tbody>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-filter-terms\"><strong>cat8 cat9 cat15</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-instruction inst-panel-default\">&nbsp;</td>\n</tr>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-panel-options\"><strong>light-gray</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-edit\" title=\"Enter the panel content here.\">\n<h2 class=\"h4\"><strong><a href=\"http://www.acluutah.org/volunteer-or-intern\" target=\"_blank\" rel=\"noopener\">American Civil Liberties Union of Utah</a></strong></h2>\n<table class=\"uu-table\">\n<tbody>\n<tr>\n<td style=\"width: 25%;\"><strong>Internship(s) Available:</strong></td>\n<td><a href=\"http://www.acluutah.org/volunteer-or-intern\" target=\"_blank\" rel=\"noopener\">Various opportunities available for the American Civil Liberties Union of Utah internship</a></td>\n</tr>\n<tr>\n<td>\n<p><strong>Responsibilities:</strong></p>\n</td>\n<td>Because of our limited resources and small staff, we rely heavily on our dedicated interns and volunteers to assist us in fulfilling our important work. Our interns provide an important service to our organization and we strive to make the experience beneficial for our interns as well. Our intern positions are unpaid, but we are willing to work with your school to help you obtain credit. We normally have openings for 1-2 legal interns, 1-2 paralegal interns, 1 legislative & policy intern and, sometimes, 1 development intern and 1 Office Intern. We appreciate interns who are able to commit to at least 5 -10 hours a week for three months or a semester. To apply for a intern position please fill out our application so that we may understand your skills, interests and availability. This should be submitted with a cover letter, updated resume, three professional or academic references, and a writing sample. To ask for more information about one of the positions below, please click on the appropriate link to send an email.</td>\n</tr>\n<tr>\n<td><strong>Training:</strong></td>\n<td>Provided on-site. Some internships may require experience.&nbsp;</td>\n</tr>\n<tr>\n<td><strong>Address:</strong></td>\n<td>355 North 300 West, Salt Lake City UT 84103&nbsp;</td>\n</tr>\n<tr>\n<td><strong>Contact:</strong></td>\n<td>\n<p><a href=\"http://www.acluutah.org/volunteer-or-intern\">For the American Civil Liberties Union of Utah internship,Submit your cover letter, resume, three professional or academic references, and a writing sample via the links provided</a></p>\n<p>or Email: <a href=\"mailto:aclu@acluutah.org?subject=\">aclu@acluutah.org</a>, Call: (801) 521-9862</p>\n</td>\n</tr>\n</tbody>\n</table>\n</td>\n</tr>\n</tbody>\n</table></td></tr></tbody></table>",
+  "sourceSha256": "4f87ba8e191efeedd323332a7e97e065dce74d342f39c2228ba24b123ecca3cd",
+  "categories": [
+    {
+      "code": "cat1",
+      "label": "Anthropology"
+    },
+    {
+      "code": "cat2",
+      "label": "Criminology"
+    },
+    {
+      "code": "cat3",
+      "label": "Economics"
+    },
+    {
+      "code": "cat4",
+      "label": "Family and Consumer Studies"
+    },
+    {
+      "code": "cat5",
+      "label": "Financial Planning"
+    },
+    {
+      "code": "cat6",
+      "label": "Geography"
+    },
+    {
+      "code": "cat7",
+      "label": "GIS"
+    },
+    {
+      "code": "cat8",
+      "label": "Health, Society, and Policy"
+    },
+    {
+      "code": "cat9",
+      "label": "Political Science"
+    },
+    {
+      "code": "cat10",
+      "label": "Psychology"
+    },
+    {
+      "code": "cat12",
+      "label": "Psychology (Clinical)"
+    },
+    {
+      "code": "cat11",
+      "label": "Sociology"
+    },
+    {
+      "code": "cat13",
+      "label": "Sociology (Diversity)"
+    },
+    {
+      "code": "cat14",
+      "label": "Online/Remote"
+    },
+    {
+      "code": "cat15",
+      "label": "Opportunity with both Hinckley and CSBS"
+    },
+    {
+      "code": "cat16",
+      "label": "Marketing"
+    },
+    {
+      "code": "cat17",
+      "label": "Forensics"
+    },
+    {
+      "code": "cat18",
+      "label": "New"
+    },
+    {
+      "code": "cat19",
+      "label": "Paid"
+    },
+    {
+      "code": "cat20",
+      "label": "Unpaid"
+    }
+  ],
+  "records": [
+    {
+      "id": "internship-002",
+      "sourceOrder": 0,
+      "organization": "Alpha Home Health and Hospice",
+      "website": "https://www.alphahomehealthandhospice.com/",
+      "categoryCodes": [
+        "cat11",
+        "cat4"
+      ],
+      "fields": {
+        "internshipsAvailable": {
+          "text": "Hospice Intern",
+          "html": "Hospice Intern",
+          "nodes": [
+            {
+              "type": "text",
+              "value": "Hospice Intern"
+            }
+          ],
+          "present": true,
+          "rowIndices": [
+            0
+          ]
+        },
+        "responsibilities": {
+          "text": "Inquire with contact person for more information.",
+          "html": "Inquire with contact person for more information.",
+          "nodes": [
+            {
+              "type": "text",
+              "value": "Inquire with contact person for more information."
+            }
+          ],
+          "present": true,
+          "rowIndices": [
+            1
+          ]
+        },
+        "training": {
+          "text": "12 hour training provided on-site.",
+          "html": "12 hour training provided on-site.",
+          "nodes": [
+            {
+              "type": "text",
+              "value": "12 hour training provided on-site."
+            }
+          ],
+          "present": true,
+          "rowIndices": [
+            2
+          ]
+        },
+        "compensation": {
+          "text": "",
+          "html": "",
+          "nodes": [],
+          "present": false,
+          "rowIndices": []
+        },
+        "address": {
+          "text": "Holladay, UT",
+          "html": "Holladay, UT",
+          "nodes": [
+            {
+              "type": "text",
+              "value": "Holladay, UT"
+            }
+          ],
+          "present": true,
+          "rowIndices": [
+            3
+          ]
+        },
+        "contact": {
+          "text": "For more information email Angelica ablout Alpha Home and health",
+          "html": "<a href=\"mailto:aruiz.alpha@gmail.com?subject=Alpha%20Home%20Health%20and%20Hospice%20Internship\">For more information email Angelica ablout Alpha Home and health</a>&nbsp;",
+          "nodes": [
+            {
+              "type": "element",
+              "tag": "a",
+              "attributes": {
+                "href": "mailto:aruiz.alpha@gmail.com?subject=Alpha%20Home%20Health%20and%20Hospice%20Internship"
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "value": "For more information email Angelica ablout Alpha Home and health"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": " "
+            }
+          ],
+          "present": true,
+          "rowIndices": [
+            4
+          ]
+        }
+      },
+      "extraRows": [],
+      "panelHtml": "<table class=\"has-filter\" data-utrans=\"utransform-panel\"><caption>&nbsp;</caption>\n<tbody>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-filter-terms\"><strong>cat11 cat4&nbsp;</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-instruction inst-panel-default\">&nbsp;</td>\n</tr>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-panel-options\"><strong>light-gray</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-edit\" title=\"Enter the panel content here.\">\n<h2 id=\"h_16372337236391776265842622\" class=\"h4\"><strong><a href=\"https://www.alphahomehealthandhospice.com/\" target=\"_blank\" rel=\"noopener\">Alpha Home Health and Hospice</a></strong></h2>\n<table class=\"uu-table\">\n<tbody>\n<tr>\n<td style=\"width: 25%;\"><strong>Internship(s) Available:</strong></td>\n<td>Hospice Intern</td>\n</tr>\n<tr>\n<td>\n<p><strong>Responsibilities:</strong></p>\n</td>\n<td>Inquire with contact person for more information.</td>\n</tr>\n<tr>\n<td><strong>Training:</strong></td>\n<td>12 hour training provided on-site.</td>\n</tr>\n<tr>\n<td><strong>Address:</strong></td>\n<td>Holladay, UT</td>\n</tr>\n<tr>\n<td><strong>Contact:</strong></td>\n<td><a href=\"mailto:aruiz.alpha@gmail.com?subject=Alpha%20Home%20Health%20and%20Hospice%20Internship\">For more information email Angelica ablout Alpha Home and health</a>&nbsp;</td>\n</tr>\n</tbody>\n</table>\n</td>\n</tr>\n</tbody>\n</table>",
+      "originalPanelHtml": "<table class=\"has-filter\" data-utrans=\"utransform-panel\"><caption>&nbsp;</caption>\n<tbody>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-filter-terms\"><strong>cat11 cat4&nbsp;</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-instruction inst-panel-default\">&nbsp;</td>\n</tr>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-panel-options\"><strong>light-gray</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-edit\" title=\"Enter the panel content here.\">\n<h2 id=\"h_16372337236391776265842622\" class=\"h4\"><strong><a href=\"https://www.alphahomehealthandhospice.com/\" target=\"_blank\" rel=\"noopener\">Alpha Home Health and Hospice</a></strong></h2>\n<table class=\"uu-table\">\n<tbody>\n<tr>\n<td style=\"width: 25%;\"><strong>Internship(s) Available:</strong></td>\n<td>Hospice Intern</td>\n</tr>\n<tr>\n<td>\n<p><strong>Responsibilities:</strong></p>\n</td>\n<td>Inquire with contact person for more information.</td>\n</tr>\n<tr>\n<td><strong>Training:</strong></td>\n<td>12 hour training provided on-site.</td>\n</tr>\n<tr>\n<td><strong>Address:</strong></td>\n<td>Holladay, UT</td>\n</tr>\n<tr>\n<td><strong>Contact:</strong></td>\n<td><a href=\"mailto:aruiz.alpha@gmail.com?subject=Alpha%20Home%20Health%20and%20Hospice%20Internship\">For more information email Angelica ablout Alpha Home and health</a>&nbsp;</td>\n</tr>\n</tbody>\n</table>\n</td>\n</tr>\n</tbody>\n</table>",
+      "contentHtml": "\n<h2 id=\"h_16372337236391776265842622\" class=\"h4\"><strong><a href=\"https://www.alphahomehealthandhospice.com/\" target=\"_blank\" rel=\"noopener\">Alpha Home Health and Hospice</a></strong></h2>\n<table class=\"uu-table\">\n<tbody>\n<tr>\n<td style=\"width: 25%;\"><strong>Internship(s) Available:</strong></td>\n<td>Hospice Intern</td>\n</tr>\n<tr>\n<td>\n<p><strong>Responsibilities:</strong></p>\n</td>\n<td>Inquire with contact person for more information.</td>\n</tr>\n<tr>\n<td><strong>Training:</strong></td>\n<td>12 hour training provided on-site.</td>\n</tr>\n<tr>\n<td><strong>Address:</strong></td>\n<td>Holladay, UT</td>\n</tr>\n<tr>\n<td><strong>Contact:</strong></td>\n<td><a href=\"mailto:aruiz.alpha@gmail.com?subject=Alpha%20Home%20Health%20and%20Hospice%20Internship\">For more information email Angelica ablout Alpha Home and health</a>&nbsp;</td>\n</tr>\n</tbody>\n</table>\n",
+      "warnings": {
+        "missingContent": false,
+        "missingTable": false,
+        "unknownCategoryCodes": []
+      }
+    },
+    {
+      "id": "internship-006",
+      "sourceOrder": 1,
+      "organization": "AMERICAN RED CROSS OF UTAH",
+      "website": "https://www.redcross.org/local/utah.html",
+      "categoryCodes": [
+        "cat4",
+        "cat8",
+        "cat11",
+        "cat14",
+        "cat20"
+      ],
+      "fields": {
+        "internshipsAvailable": {
+          "text": "Various AMERICAN RED CROSS OF UTAH positions; AMERICAN RED CROSS OF UTAHFundraising Administrative Intern\n\n\nAMERICAN RED CROSS OF UTAH Fundraising Data and Salesforce Intern\n\n\nAMERICAN RED CROSS OF UTAH Fundraising Stewardship Intern",
+          "html": "\n<p><a href=\"https://volunteerconnection.redcross.org/?nd=intake&organization_id=8483\">Various AMERICAN RED CROSS OF UTAH positions</a>; <a href=\"{{f:31450863}}\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAHFundraising Administrative Intern</a></p>\n<p><a href=\"{{f:31450861}}\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAH Fundraising Data and Salesforce Intern</a></p>\n<p><a href=\"{{f:31450862}}\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAH Fundraising Stewardship Intern&nbsp;</a></p>\n",
+          "nodes": [
+            {
+              "type": "text",
+              "value": "\n"
+            },
+            {
+              "type": "element",
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                {
+                  "type": "element",
+                  "tag": "a",
+                  "attributes": {
+                    "href": "https://volunteerconnection.redcross.org/?nd=intake&organization_id=8483"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "Various AMERICAN RED CROSS OF UTAH positions"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "value": "; "
+                },
+                {
+                  "type": "element",
+                  "tag": "a",
+                  "attributes": {
+                    "href": "{{f:31450863}}",
+                    "target": "_blank",
+                    "rel": "noopener"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "AMERICAN RED CROSS OF UTAHFundraising Administrative Intern"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": "\n"
+            },
+            {
+              "type": "element",
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                {
+                  "type": "element",
+                  "tag": "a",
+                  "attributes": {
+                    "href": "{{f:31450861}}",
+                    "target": "_blank",
+                    "rel": "noopener"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "AMERICAN RED CROSS OF UTAH Fundraising Data and Salesforce Intern"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": "\n"
+            },
+            {
+              "type": "element",
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                {
+                  "type": "element",
+                  "tag": "a",
+                  "attributes": {
+                    "href": "{{f:31450862}}",
+                    "target": "_blank",
+                    "rel": "noopener"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "AMERICAN RED CROSS OF UTAH Fundraising Stewardship Intern "
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": "\n"
+            }
+          ],
+          "present": true,
+          "rowIndices": [
+            0
+          ]
+        },
+        "responsibilities": {
+          "text": "See internship descriptions for details. We have numerous internships available each semester for students. These include working with our disaster team, our operations team, our volunteer services team, our biomedical team and even our executive director and board. I will help you tailor an internship to fit your needs. We have 100% virtual roles in disaster recovery and casework, to fully in-person roles delivering blood to hospitals and many hybrid roles, with some in-person and some online. To apply email Julie at the address above and have a screening interview to find whatever you are looking for!",
+          "html": "See internship descriptions for details.&nbsp; We have numerous internships available each semester for students. These include working with our disaster team, our operations team, our volunteer services team, our biomedical team and even our executive director and board. I will help you tailor an internship to fit your needs. We have 100% virtual roles in disaster recovery and casework, to fully in-person roles delivering blood to hospitals and many hybrid roles, with some in-person and some online. To apply email Julie at the address above and have a screening interview to find whatever you are looking for!",
+          "nodes": [
+            {
+              "type": "text",
+              "value": "See internship descriptions for details.  We have numerous internships available each semester for students. These include working with our disaster team, our operations team, our volunteer services team, our biomedical team and even our executive director and board. I will help you tailor an internship to fit your needs. We have 100% virtual roles in disaster recovery and casework, to fully in-person roles delivering blood to hospitals and many hybrid roles, with some in-person and some online. To apply email Julie at the address above and have a screening interview to find whatever you are looking for!"
+            }
+          ],
+          "present": true,
+          "rowIndices": [
+            1
+          ]
+        },
+        "training": {
+          "text": "Provided on-site",
+          "html": "Provided on-site&nbsp;",
+          "nodes": [
+            {
+              "type": "text",
+              "value": "Provided on-site "
+            }
+          ],
+          "present": true,
+          "rowIndices": [
+            2
+          ]
+        },
+        "compensation": {
+          "text": "Unpaid",
+          "html": "Unpaid",
+          "nodes": [
+            {
+              "type": "text",
+              "value": "Unpaid"
+            }
+          ],
+          "present": true,
+          "rowIndices": [
+            3
+          ]
+        },
+        "address": {
+          "text": "6616 S. 900 E.\n\n\nMurray, UT 84121",
+          "html": "\n<div class=\"address\">6616 S. 900 E.</div>\n<div class=\"city-state-zip\">Murray, UT 84121</div>\n",
+          "nodes": [
+            {
+              "type": "text",
+              "value": "\n"
+            },
+            {
+              "type": "element",
+              "tag": "div",
+              "attributes": {
+                "class": "address"
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "value": "6616 S. 900 E."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": "\n"
+            },
+            {
+              "type": "element",
+              "tag": "div",
+              "attributes": {
+                "class": "city-state-zip"
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Murray, UT 84121"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": "\n"
+            }
+          ],
+          "present": true,
+          "rowIndices": [
+            4
+          ]
+        },
+        "contact": {
+          "text": "Send resume and cover letter to Julie Schwartz for the AMERICAN RED CROSS OF UTAH Internship",
+          "html": "<a href=\"mailto:julie.schwartz@redcross.org&nbsp;?subject=American%20Red%20Cross%20of%20Utah%20Internship\">Send resume and cover letter to Julie Schwartz for the AMERICAN RED CROSS OF UTAH Internship</a> &nbsp;",
+          "nodes": [
+            {
+              "type": "element",
+              "tag": "a",
+              "attributes": {
+                "href": "mailto:julie.schwartz@redcross.org ?subject=American%20Red%20Cross%20of%20Utah%20Internship"
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Send resume and cover letter to Julie Schwartz for the AMERICAN RED CROSS OF UTAH Internship"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": "  "
+            }
+          ],
+          "present": true,
+          "rowIndices": [
+            5
+          ]
+        }
+      },
+      "extraRows": [],
+      "panelHtml": "<table class=\"has-filter\" data-utrans=\"utransform-panel\"><caption>&nbsp;</caption>\n<tbody>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-filter-terms\"><strong>cat4 cat8 cat11 cat14 cat20</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-instruction inst-panel-default\">&nbsp;</td>\n</tr>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-panel-options\"><strong>light-gray</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-edit\" title=\"Enter the panel content here.\">\n<h2 class=\"h4\"><strong><a href=\"https://www.redcross.org/local/utah.html\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAH&nbsp;</a></strong></h2>\n<table class=\"uu-table\">\n<tbody>\n<tr>\n<td style=\"width: 25%;\"><strong>Internship(s) Available:</strong></td>\n<td>\n<p><a href=\"https://volunteerconnection.redcross.org/?nd=intake&organization_id=8483\">Various AMERICAN RED CROSS OF UTAH positions</a>; <a href=\"{{f:31450863}}\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAHFundraising Administrative Intern</a></p>\n<p><a href=\"{{f:31450861}}\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAH Fundraising Data and Salesforce Intern</a></p>\n<p><a href=\"{{f:31450862}}\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAH Fundraising Stewardship Intern&nbsp;</a></p>\n</td>\n</tr>\n<tr>\n<td>\n<p><strong>Responsibilities:</strong></p>\n</td>\n<td>See internship descriptions for details.&nbsp; We have numerous internships available each semester for students. These include working with our disaster team, our operations team, our volunteer services team, our biomedical team and even our executive director and board. I will help you tailor an internship to fit your needs. We have 100% virtual roles in disaster recovery and casework, to fully in-person roles delivering blood to hospitals and many hybrid roles, with some in-person and some online. To apply email Julie at the address above and have a screening interview to find whatever you are looking for!</td>\n</tr>\n<tr>\n<td><strong>Training:</strong></td>\n<td>Provided on-site&nbsp;</td>\n</tr>\n<tr>\n<td><strong>Compensation:</strong></td>\n<td>Unpaid</td>\n</tr>\n<tr>\n<td><strong>Address:</strong></td>\n<td>\n<div class=\"address\">6616 S. 900 E.</div>\n<div class=\"city-state-zip\">Murray, UT 84121</div>\n</td>\n</tr>\n<tr>\n<td><strong>Contact:</strong></td>\n<td><a href=\"mailto:julie.schwartz@redcross.org&nbsp;?subject=American%20Red%20Cross%20of%20Utah%20Internship\">Send resume and cover letter to Julie Schwartz for the AMERICAN RED CROSS OF UTAH Internship</a> &nbsp;</td>\n</tr>\n</tbody>\n</table>\n</td>\n</tr>\n</tbody>\n</table>",
+      "originalPanelHtml": "<table class=\"has-filter\" data-utrans=\"utransform-panel\"><caption>&nbsp;</caption>\n<tbody>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-filter-terms\"><strong>cat4 cat8 cat11 cat14 cat20</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-instruction inst-panel-default\">&nbsp;</td>\n</tr>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-panel-options\"><strong>light-gray</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-edit\" title=\"Enter the panel content here.\">\n<h2 class=\"h4\"><strong><a href=\"https://www.redcross.org/local/utah.html\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAH&nbsp;</a></strong></h2>\n<table class=\"uu-table\">\n<tbody>\n<tr>\n<td style=\"width: 25%;\"><strong>Internship(s) Available:</strong></td>\n<td>\n<p><a href=\"https://volunteerconnection.redcross.org/?nd=intake&organization_id=8483\">Various AMERICAN RED CROSS OF UTAH positions</a>; <a href=\"{{f:31450863}}\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAHFundraising Administrative Intern</a></p>\n<p><a href=\"{{f:31450861}}\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAH Fundraising Data and Salesforce Intern</a></p>\n<p><a href=\"{{f:31450862}}\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAH Fundraising Stewardship Intern&nbsp;</a></p>\n</td>\n</tr>\n<tr>\n<td>\n<p><strong>Responsibilities:</strong></p>\n</td>\n<td>See internship descriptions for details.&nbsp; We have numerous internships available each semester for students. These include working with our disaster team, our operations team, our volunteer services team, our biomedical team and even our executive director and board. I will help you tailor an internship to fit your needs. We have 100% virtual roles in disaster recovery and casework, to fully in-person roles delivering blood to hospitals and many hybrid roles, with some in-person and some online. To apply email Julie at the address above and have a screening interview to find whatever you are looking for!</td>\n</tr>\n<tr>\n<td><strong>Training:</strong></td>\n<td>Provided on-site&nbsp;</td>\n</tr>\n<tr>\n<td><strong>Compensation:</strong></td>\n<td>Unpaid</td>\n</tr>\n<tr>\n<td><strong>Address:</strong></td>\n<td>\n<div class=\"address\">6616 S. 900 E.</div>\n<div class=\"city-state-zip\">Murray, UT 84121</div>\n</td>\n</tr>\n<tr>\n<td><strong>Contact:</strong></td>\n<td><a href=\"mailto:julie.schwartz@redcross.org&nbsp;?subject=American%20Red%20Cross%20of%20Utah%20Internship\">Send resume and cover letter to Julie Schwartz for the AMERICAN RED CROSS OF UTAH Internship</a> &nbsp;</td>\n</tr>\n</tbody>\n</table>\n</td>\n</tr>\n</tbody>\n</table>",
+      "contentHtml": "\n<h2 class=\"h4\"><strong><a href=\"https://www.redcross.org/local/utah.html\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAH&nbsp;</a></strong></h2>\n<table class=\"uu-table\">\n<tbody>\n<tr>\n<td style=\"width: 25%;\"><strong>Internship(s) Available:</strong></td>\n<td>\n<p><a href=\"https://volunteerconnection.redcross.org/?nd=intake&organization_id=8483\">Various AMERICAN RED CROSS OF UTAH positions</a>; <a href=\"{{f:31450863}}\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAHFundraising Administrative Intern</a></p>\n<p><a href=\"{{f:31450861}}\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAH Fundraising Data and Salesforce Intern</a></p>\n<p><a href=\"{{f:31450862}}\" target=\"_blank\" rel=\"noopener\">AMERICAN RED CROSS OF UTAH Fundraising Stewardship Intern&nbsp;</a></p>\n</td>\n</tr>\n<tr>\n<td>\n<p><strong>Responsibilities:</strong></p>\n</td>\n<td>See internship descriptions for details.&nbsp; We have numerous internships available each semester for students. These include working with our disaster team, our operations team, our volunteer services team, our biomedical team and even our executive director and board. I will help you tailor an internship to fit your needs. We have 100% virtual roles in disaster recovery and casework, to fully in-person roles delivering blood to hospitals and many hybrid roles, with some in-person and some online. To apply email Julie at the address above and have a screening interview to find whatever you are looking for!</td>\n</tr>\n<tr>\n<td><strong>Training:</strong></td>\n<td>Provided on-site&nbsp;</td>\n</tr>\n<tr>\n<td><strong>Compensation:</strong></td>\n<td>Unpaid</td>\n</tr>\n<tr>\n<td><strong>Address:</strong></td>\n<td>\n<div class=\"address\">6616 S. 900 E.</div>\n<div class=\"city-state-zip\">Murray, UT 84121</div>\n</td>\n</tr>\n<tr>\n<td><strong>Contact:</strong></td>\n<td><a href=\"mailto:julie.schwartz@redcross.org&nbsp;?subject=American%20Red%20Cross%20of%20Utah%20Internship\">Send resume and cover letter to Julie Schwartz for the AMERICAN RED CROSS OF UTAH Internship</a> &nbsp;</td>\n</tr>\n</tbody>\n</table>\n",
+      "warnings": {
+        "missingContent": false,
+        "missingTable": false,
+        "unknownCategoryCodes": []
+      }
+    },
+    {
+      "id": "internship-004",
+      "sourceOrder": 2,
+      "organization": "American Civil Liberties Union of Utah",
+      "website": "http://www.acluutah.org/volunteer-or-intern",
+      "categoryCodes": [
+        "cat8",
+        "cat9",
+        "cat15"
+      ],
+      "fields": {
+        "internshipsAvailable": {
+          "text": "Various opportunities available for the American Civil Liberties Union of Utah internship",
+          "html": "<a href=\"http://www.acluutah.org/volunteer-or-intern\" target=\"_blank\" rel=\"noopener\">Various opportunities available for the American Civil Liberties Union of Utah internship</a>",
+          "nodes": [
+            {
+              "type": "element",
+              "tag": "a",
+              "attributes": {
+                "href": "http://www.acluutah.org/volunteer-or-intern",
+                "target": "_blank",
+                "rel": "noopener"
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Various opportunities available for the American Civil Liberties Union of Utah internship"
+                }
+              ]
+            }
+          ],
+          "present": true,
+          "rowIndices": [
+            0
+          ]
+        },
+        "responsibilities": {
+          "text": "Because of our limited resources and small staff, we rely heavily on our dedicated interns and volunteers to assist us in fulfilling our important work. Our interns provide an important service to our organization and we strive to make the experience beneficial for our interns as well. Our intern positions are unpaid, but we are willing to work with your school to help you obtain credit. We normally have openings for 1-2 legal interns, 1-2 paralegal interns, 1 legislative & policy intern and, sometimes, 1 development intern and 1 Office Intern. We appreciate interns who are able to commit to at least 5 -10 hours a week for three months or a semester. To apply for a intern position please fill out our application so that we may understand your skills, interests and availability. This should be submitted with a cover letter, updated resume, three professional or academic references, and a writing sample. To ask for more information about one of the positions below, please click on the appropriate link to send an email.",
+          "html": "Because of our limited resources and small staff, we rely heavily on our dedicated interns and volunteers to assist us in fulfilling our important work. Our interns provide an important service to our organization and we strive to make the experience beneficial for our interns as well. Our intern positions are unpaid, but we are willing to work with your school to help you obtain credit. We normally have openings for 1-2 legal interns, 1-2 paralegal interns, 1 legislative & policy intern and, sometimes, 1 development intern and 1 Office Intern. We appreciate interns who are able to commit to at least 5 -10 hours a week for three months or a semester. To apply for a intern position please fill out our application so that we may understand your skills, interests and availability. This should be submitted with a cover letter, updated resume, three professional or academic references, and a writing sample. To ask for more information about one of the positions below, please click on the appropriate link to send an email.",
+          "nodes": [
+            {
+              "type": "text",
+              "value": "Because of our limited resources and small staff, we rely heavily on our dedicated interns and volunteers to assist us in fulfilling our important work. Our interns provide an important service to our organization and we strive to make the experience beneficial for our interns as well. Our intern positions are unpaid, but we are willing to work with your school to help you obtain credit. We normally have openings for 1-2 legal interns, 1-2 paralegal interns, 1 legislative & policy intern and, sometimes, 1 development intern and 1 Office Intern. We appreciate interns who are able to commit to at least 5 -10 hours a week for three months or a semester. To apply for a intern position please fill out our application so that we may understand your skills, interests and availability. This should be submitted with a cover letter, updated resume, three professional or academic references, and a writing sample. To ask for more information about one of the positions below, please click on the appropriate link to send an email."
+            }
+          ],
+          "present": true,
+          "rowIndices": [
+            1
+          ]
+        },
+        "training": {
+          "text": "Provided on-site. Some internships may require experience.",
+          "html": "Provided on-site. Some internships may require experience.&nbsp;",
+          "nodes": [
+            {
+              "type": "text",
+              "value": "Provided on-site. Some internships may require experience. "
+            }
+          ],
+          "present": true,
+          "rowIndices": [
+            2
+          ]
+        },
+        "compensation": {
+          "text": "",
+          "html": "",
+          "nodes": [],
+          "present": false,
+          "rowIndices": []
+        },
+        "address": {
+          "text": "355 North 300 West, Salt Lake City UT 84103",
+          "html": "355 North 300 West, Salt Lake City UT 84103&nbsp;",
+          "nodes": [
+            {
+              "type": "text",
+              "value": "355 North 300 West, Salt Lake City UT 84103 "
+            }
+          ],
+          "present": true,
+          "rowIndices": [
+            3
+          ]
+        },
+        "contact": {
+          "text": "For the American Civil Liberties Union of Utah internship,Submit your cover letter, resume, three professional or academic references, and a writing sample via the links provided\n\n\nor Email: aclu@acluutah.org, Call: (801) 521-9862",
+          "html": "\n<p><a href=\"http://www.acluutah.org/volunteer-or-intern\">For the American Civil Liberties Union of Utah internship,Submit your cover letter, resume, three professional or academic references, and a writing sample via the links provided</a></p>\n<p>or Email: <a href=\"mailto:aclu@acluutah.org?subject=\">aclu@acluutah.org</a>, Call: (801) 521-9862</p>\n",
+          "nodes": [
+            {
+              "type": "text",
+              "value": "\n"
+            },
+            {
+              "type": "element",
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                {
+                  "type": "element",
+                  "tag": "a",
+                  "attributes": {
+                    "href": "http://www.acluutah.org/volunteer-or-intern"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "For the American Civil Liberties Union of Utah internship,Submit your cover letter, resume, three professional or academic references, and a writing sample via the links provided"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": "\n"
+            },
+            {
+              "type": "element",
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                {
+                  "type": "text",
+                  "value": "or Email: "
+                },
+                {
+                  "type": "element",
+                  "tag": "a",
+                  "attributes": {
+                    "href": "mailto:aclu@acluutah.org?subject="
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "aclu@acluutah.org"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "value": ", Call: (801) 521-9862"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": "\n"
+            }
+          ],
+          "present": true,
+          "rowIndices": [
+            4
+          ]
+        }
+      },
+      "extraRows": [],
+      "panelHtml": "<table class=\"has-filter\" data-utrans=\"utransform-panel\"><caption>&nbsp;</caption>\n<tbody>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-filter-terms\"><strong>cat8 cat9 cat15</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-instruction inst-panel-default\">&nbsp;</td>\n</tr>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-panel-options\"><strong>light-gray</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-edit\" title=\"Enter the panel content here.\">\n<h2 class=\"h4\"><strong><a href=\"http://www.acluutah.org/volunteer-or-intern\" target=\"_blank\" rel=\"noopener\">American Civil Liberties Union of Utah</a></strong></h2>\n<table class=\"uu-table\">\n<tbody>\n<tr>\n<td style=\"width: 25%;\"><strong>Internship(s) Available:</strong></td>\n<td><a href=\"http://www.acluutah.org/volunteer-or-intern\" target=\"_blank\" rel=\"noopener\">Various opportunities available for the American Civil Liberties Union of Utah internship</a></td>\n</tr>\n<tr>\n<td>\n<p><strong>Responsibilities:</strong></p>\n</td>\n<td>Because of our limited resources and small staff, we rely heavily on our dedicated interns and volunteers to assist us in fulfilling our important work. Our interns provide an important service to our organization and we strive to make the experience beneficial for our interns as well. Our intern positions are unpaid, but we are willing to work with your school to help you obtain credit. We normally have openings for 1-2 legal interns, 1-2 paralegal interns, 1 legislative & policy intern and, sometimes, 1 development intern and 1 Office Intern. We appreciate interns who are able to commit to at least 5 -10 hours a week for three months or a semester. To apply for a intern position please fill out our application so that we may understand your skills, interests and availability. This should be submitted with a cover letter, updated resume, three professional or academic references, and a writing sample. To ask for more information about one of the positions below, please click on the appropriate link to send an email.</td>\n</tr>\n<tr>\n<td><strong>Training:</strong></td>\n<td>Provided on-site. Some internships may require experience.&nbsp;</td>\n</tr>\n<tr>\n<td><strong>Address:</strong></td>\n<td>355 North 300 West, Salt Lake City UT 84103&nbsp;</td>\n</tr>\n<tr>\n<td><strong>Contact:</strong></td>\n<td>\n<p><a href=\"http://www.acluutah.org/volunteer-or-intern\">For the American Civil Liberties Union of Utah internship,Submit your cover letter, resume, three professional or academic references, and a writing sample via the links provided</a></p>\n<p>or Email: <a href=\"mailto:aclu@acluutah.org?subject=\">aclu@acluutah.org</a>, Call: (801) 521-9862</p>\n</td>\n</tr>\n</tbody>\n</table>\n</td>\n</tr>\n</tbody>\n</table>",
+      "originalPanelHtml": "<table class=\"has-filter\" data-utrans=\"utransform-panel\"><caption>&nbsp;</caption>\n<tbody>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-filter-terms\"><strong>cat8 cat9 cat15</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-instruction inst-panel-default\">&nbsp;</td>\n</tr>\n<tr>\n<td class=\"utrans-instruction utrans-edit inst-panel-options\"><strong>light-gray</strong></td>\n</tr>\n<tr>\n<td class=\"utrans-edit\" title=\"Enter the panel content here.\">\n<h2 class=\"h4\"><strong><a href=\"http://www.acluutah.org/volunteer-or-intern\" target=\"_blank\" rel=\"noopener\">American Civil Liberties Union of Utah</a></strong></h2>\n<table class=\"uu-table\">\n<tbody>\n<tr>\n<td style=\"width: 25%;\"><strong>Internship(s) Available:</strong></td>\n<td><a href=\"http://www.acluutah.org/volunteer-or-intern\" target=\"_blank\" rel=\"noopener\">Various opportunities available for the American Civil Liberties Union of Utah internship</a></td>\n</tr>\n<tr>\n<td>\n<p><strong>Responsibilities:</strong></p>\n</td>\n<td>Because of our limited resources and small staff, we rely heavily on our dedicated interns and volunteers to assist us in fulfilling our important work. Our interns provide an important service to our organization and we strive to make the experience beneficial for our interns as well. Our intern positions are unpaid, but we are willing to work with your school to help you obtain credit. We normally have openings for 1-2 legal interns, 1-2 paralegal interns, 1 legislative & policy intern and, sometimes, 1 development intern and 1 Office Intern. We appreciate interns who are able to commit to at least 5 -10 hours a week for three months or a semester. To apply for a intern position please fill out our application so that we may understand your skills, interests and availability. This should be submitted with a cover letter, updated resume, three professional or academic references, and a writing sample. To ask for more information about one of the positions below, please click on the appropriate link to send an email.</td>\n</tr>\n<tr>\n<td><strong>Training:</strong></td>\n<td>Provided on-site. Some internships may require experience.&nbsp;</td>\n</tr>\n<tr>\n<td><strong>Address:</strong></td>\n<td>355 North 300 West, Salt Lake City UT 84103&nbsp;</td>\n</tr>\n<tr>\n<td><strong>Contact:</strong></td>\n<td>\n<p><a href=\"http://www.acluutah.org/volunteer-or-intern\">For the American Civil Liberties Union of Utah internship,Submit your cover letter, resume, three professional or academic references, and a writing sample via the links provided</a></p>\n<p>or Email: <a href=\"mailto:aclu@acluutah.org?subject=\">aclu@acluutah.org</a>, Call: (801) 521-9862</p>\n</td>\n</tr>\n</tbody>\n</table>\n</td>\n</tr>\n</tbody>\n</table>",
+      "contentHtml": "\n<h2 class=\"h4\"><strong><a href=\"http://www.acluutah.org/volunteer-or-intern\" target=\"_blank\" rel=\"noopener\">American Civil Liberties Union of Utah</a></strong></h2>\n<table class=\"uu-table\">\n<tbody>\n<tr>\n<td style=\"width: 25%;\"><strong>Internship(s) Available:</strong></td>\n<td><a href=\"http://www.acluutah.org/volunteer-or-intern\" target=\"_blank\" rel=\"noopener\">Various opportunities available for the American Civil Liberties Union of Utah internship</a></td>\n</tr>\n<tr>\n<td>\n<p><strong>Responsibilities:</strong></p>\n</td>\n<td>Because of our limited resources and small staff, we rely heavily on our dedicated interns and volunteers to assist us in fulfilling our important work. Our interns provide an important service to our organization and we strive to make the experience beneficial for our interns as well. Our intern positions are unpaid, but we are willing to work with your school to help you obtain credit. We normally have openings for 1-2 legal interns, 1-2 paralegal interns, 1 legislative & policy intern and, sometimes, 1 development intern and 1 Office Intern. We appreciate interns who are able to commit to at least 5 -10 hours a week for three months or a semester. To apply for a intern position please fill out our application so that we may understand your skills, interests and availability. This should be submitted with a cover letter, updated resume, three professional or academic references, and a writing sample. To ask for more information about one of the positions below, please click on the appropriate link to send an email.</td>\n</tr>\n<tr>\n<td><strong>Training:</strong></td>\n<td>Provided on-site. Some internships may require experience.&nbsp;</td>\n</tr>\n<tr>\n<td><strong>Address:</strong></td>\n<td>355 North 300 West, Salt Lake City UT 84103&nbsp;</td>\n</tr>\n<tr>\n<td><strong>Contact:</strong></td>\n<td>\n<p><a href=\"http://www.acluutah.org/volunteer-or-intern\">For the American Civil Liberties Union of Utah internship,Submit your cover letter, resume, three professional or academic references, and a writing sample via the links provided</a></p>\n<p>or Email: <a href=\"mailto:aclu@acluutah.org?subject=\">aclu@acluutah.org</a>, Call: (801) 521-9862</p>\n</td>\n</tr>\n</tbody>\n</table>\n",
+      "warnings": {
+        "missingContent": false,
+        "missingTable": false,
+        "unknownCategoryCodes": []
+      }
+    }
+  ]
+}

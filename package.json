@@ -1,0 +1,26 @@
+{
+  "name": "internship-database",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Convert the internship listing HTML to editable Excel and back.",
+  "scripts": {
+    "parse": "node scripts/html-to-json.js",
+    "export": "node scripts/json-to-excel.js",
+    "import": "node scripts/excel-to-json.js",
+    "generate": "node scripts/json-to-html.js",
+    "web": "node scripts/server.js",
+    "all": "npm run parse && npm run export && npm run import && npm run generate",
+    "fixture": "node scripts/create-fixture.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cheerio": "^1.1.2",
+    "express": "^5.1.0",
+    "jszip": "^3.10.1",
+    "multer": "^2.0.2",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "engines": {
+    "node": ">=20.18.1"
+  }
+}

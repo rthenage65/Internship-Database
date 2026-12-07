@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f2">
+    <meta name="description" content="Turn your edited internship spreadsheet into ready-to-publish university HTML.">
+    <title>Internship listings · HTML publisher</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Internship Listings Publisher home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="3" y="5" width="26" height="22" rx="6" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M9 12h14M9 17h8M9 22h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="23" cy="21" r="4" fill="#c6ef73" stroke="#1b332d" stroke-width="1.4"/>
+            </svg>
+          </span>
+          <span class="brand-name">Internship<span>Listings</span></span>
+        </a>
+        <span class="topbar-note"><span class="status-dot"></span> Spreadsheet to website, made simple</span>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> INTERNSHIP DATABASE · PUBLISHER</p>
+            <h1 id="page-title">Your spreadsheet,<br><span>ready for the web.</span></h1>
+            <p class="hero-description">Upload your edited internship workbook. We’ll turn it into university-ready HTML you can copy straight into your site or download for later.</p>
+            <div class="hero-proof">
+              <span class="proof-icon" aria-hidden="true">✓</span>
+              Preserves your original listings, links &amp; categories
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-glow"></div>
+            <div class="art-card art-card-back">
+              <div class="art-card-head"><span class="mini-file">X</span><span class="art-dot"></span><span class="art-dot"></span><span class="art-dot"></span></div>
+              <div class="sheet-row sheet-head"><i></i><i></i><i></i></div>
+              <div class="sheet-row"><i></i><i></i><i></i></div>
+              <div class="sheet-row"><i></i><i></i><i></i></div>
+              <div class="sheet-row"><i></i><i></i><i></i></div>
+              <div class="sheet-row"><i></i><i></i><i></i></div>
+            </div>
+            <div class="art-arrow"><span>↗</span></div>
+            <div class="art-card art-card-front">
+              <div class="code-top"><span></span><span></span><span></span><b>HTML</b></div>
+              <div class="code-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="code-check">✓</div>
+            </div>
+            <span class="art-sparkle sparkle-one">✳</span>
+            <span class="art-sparkle sparkle-two">✦</span>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="Convert an internship workbook to HTML">
+          <div class="workspace-heading">
+            <div>
+              <p class="section-kicker">THE PUBLISHING DESK</p>
+              <h2>Make your update</h2>
+            </div>
+            <span class="step-indicator"><span>01</span> UPLOAD <i></i> <span>02</span> EXPORT</span>
+          </div>
+
+          <form id="upload-form" class="upload-panel">
+            <input id="workbook-input" name="workbook" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+            <div id="drop-zone" class="drop-zone" role="button" tabindex="0" aria-describedby="upload-help">
+              <div class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M16 21V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 18v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="drop-copy">
+                <strong id="file-prompt">Drop your Excel workbook here</strong>
+                <span id="file-detail">or <span class="browse-link">browse files</span> to choose one</span>
+              </div>
+              <span class="file-type">.XLSX <span>·</span> MAX 15 MB</span>
+            </div>
+            <p id="upload-help" class="upload-help">Use the workbook exported by this project, including its <strong>HTML Backup</strong> sheet. Your file is processed in memory and isn’t saved on the server.</p>
+            <div class="form-actions">
+              <span class="privacy-note"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3.5" y="7.5" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M6 7.5V5.8a3 3 0 0 1 6 0v1.7" stroke="currentColor" stroke-width="1.4"/></svg> Your spreadsheet stays yours</span>
+              <button id="convert-button" class="primary-button" type="submit" disabled>
+                <span id="button-label">Generate HTML</span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <div id="status-message" class="status-message" role="status" aria-live="polite" hidden></div>
+          <section id="result-panel" class="result-panel" aria-labelledby="result-title" hidden>
+            <div class="result-heading">
+              <div class="result-heading-copy">
+                <span class="result-check" aria-hidden="true">✓</span>
+                <div><p class="section-kicker">LOOKS GOOD</p><h3 id="result-title">Your HTML is ready</h3></div>
+              </div>
+              <div class="result-stats" aria-label="Conversion summary">
+                <span><strong id="record-count">0</strong> listings</span>
+                <span class="stat-separator"></span>
+                <span><strong id="category-count">0</strong> categories</span>
+              </div>
+            </div>
+            <div id="warnings" class="warnings" hidden></div>
+            <label class="preview-label" for="html-output"><span>GENERATED HTML</span><span id="html-size">0 KB</span></label>
+            <textarea id="html-output" class="html-output" readonly spellcheck="false" aria-label="Generated HTML output"></textarea>
+            <div class="result-actions">
+              <span id="result-hint" class="result-hint">Ready to paste into your website editor.</span>
+              <div class="button-group">
+                <button id="copy-button" class="secondary-button" type="button">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3h-5A1.5 1.5 0 0 0 4 4.5v8A1.5 1.5 0 0 0 5.5 14H7" stroke="currentColor" stroke-width="1.5"/></svg>
+                  Copy HTML
+                </button>
+                <button id="download-button" class="download-button" type="button">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 13v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Download .html
+                </button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="how-section" aria-labelledby="how-title">
+          <div class="how-heading">
+            <p class="section-kicker">A SIMPLE WORKFLOW</p>
+            <h2 id="how-title">From edits to <span>published.</span></h2>
+            <p>Everything you need to keep internship listings up to date, without touching code.</p>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-number">01</span>
+              <div class="step-icon icon-sheet" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 4h11l6 6v18H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7"/><path d="M18 4v7h7M10 16h12M10 20h12M10 24h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+              <h3>Update the workbook</h3>
+              <p>Edit internship details in Excel. The backup sheet keeps original formatting and links safe.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-number">02</span>
+              <div class="step-icon icon-convert" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 11h18m0 0-5-5m5 5-5 5M26 21H8m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h3>Upload &amp; convert</h3>
+              <p>Choose your saved .xlsx file. We validate the records and rebuild the university page structure.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-number">03</span>
+              <div class="step-icon icon-publish" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 5h16a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7"/><path d="m11 16 3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h3>Copy or download</h3>
+              <p>Copy the generated HTML into your website editor, or download a file to review and publish.</p>
+            </article>
+          </div>
+        </section>
+
+        <aside class="note-banner">
+          <span class="note-icon" aria-hidden="true">i</span>
+          <p><strong>Good to know</strong> — To preserve existing listings and formatting, upload the workbook created by this project. Missing spreadsheet rows are restored from the backup; set <strong>Action</strong> to “Delete” to remove a listing intentionally.</p>
+        </aside>
+      </main>
+      <footer class="footer"><span>INTERNSHIP LISTINGS PUBLISHER</span><span>Built for careful updates.</span></footer>
+    </div>
+  </body>
+</html>
