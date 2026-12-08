@@ -3,19 +3,12 @@
 const XLSX = require('xlsx');
 const common = require('./common');
 const { finalizeWorkbook } = require('./style-workbook');
+const { FIELD_COLUMNS } = require('./field-columns');
 
 const MISSING_FIELDS_HEADER = 'Missing Fields';
 const ACTION_HEADER = 'Action';
 const PAGE_TEMPLATE_PREFIX = '__PAGE_TEMPLATE__';
 const PAGE_TEMPLATE_CHUNK_SIZE = 30000;
-const FIELD_COLUMNS = [
-  ['internshipsAvailable', 'Internship(s) Available'],
-  ['responsibilities', 'Responsibilities'],
-  ['training', 'Training'],
-  ['compensation', 'Compensation'],
-  ['address', 'Address'],
-  ['contact', 'Contact']
-];
 
 async function convertJsonToExcel(jsonPath = common.JSON_PATH, excelPath = common.XLSX_PATH) {
   const data = common.readJson(jsonPath);

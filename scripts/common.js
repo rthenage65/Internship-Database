@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const cheerio = require('cheerio');
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = typeof __dirname === 'undefined' ? '' : path.resolve(__dirname, '..');
 const INPUT_HTML = path.join(ROOT, 'input', 'original.html');
 const JSON_PATH = path.join(ROOT, 'data', 'internships.json');
 const XLSX_PATH = path.join(ROOT, 'output', 'internships.xlsx');

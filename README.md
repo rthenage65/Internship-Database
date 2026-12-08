@@ -17,13 +17,17 @@ The `xlsx` dependency is installed from SheetJS's official CDN distribution beca
 
 ## Browser publisher
 
-Start the local upload page from this folder:
+Build and preview the static browser app locally:
 
 ```sh
 npm run web
 ```
 
-Open [http://127.0.0.1:3000](http://127.0.0.1:3000), drop or browse for the edited `.xlsx` workbook, then choose **Generate HTML**. Review the record and warning summary, and copy the result into the website editor or download `internship-listings.html`. The uploaded workbook must include the **Internships**, **Categories**, and **HTML Backup** worksheets created by `npm run export`. Uploads are processed in memory, limited to 15 MB, and not saved to disk. The server listens on the local machine only; stop it with Ctrl+C.
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000), select the edited `.xlsx` workbook, then choose **Generate HTML**. Review the record and warning summary, and copy the result into the website editor or download `internship-listings.html`. The workbook must include the **Internships**, **Categories**, and **HTML Backup** worksheets created by `npm run export`. Workbooks up to 15 MB are processed entirely in the browser; their contents are not uploaded. The local server only serves the built static files.
+
+### GitHub Pages
+
+The GitHub Actions workflow in `.github/workflows/pages.yml` builds and deploys the browser app when changes are pushed to `main` or `master`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The first workflow run publishes the site. The app is static; it does not need an Express server or backend to convert workbooks.
 
 ## Typical workflow
 
@@ -55,11 +59,12 @@ The importer matches existing records by ID, preserves the original HTML for unc
 
 | Command | What it does |
 | --- | --- |
+| `npm run build:pages` | Bundles the static browser app into `dist/` for GitHub Pages. |
 | `npm run parse` | Reads `input/original.html`; writes `data/internships.json`. |
 | `npm run export` | Converts the current JSON to `output/internships.xlsx`. |
 | `npm run import` | Imports `output/internships.xlsx` into `data/internships.json`. |
 | `npm run generate` | Validates JSON and writes `output/updated.html`. |
-| `npm run web` | Starts the local browser-based workbook uploader and HTML publisher at `http://127.0.0.1:3000`. |
+| `npm run web` | Builds the browser app and serves it locally at `http://127.0.0.1:3000`. |
 | `npm run all` | Runs parse, export, import, then generate as a fresh end-to-end pass. **Do not use it to process an already edited workbook**: parse/export intentionally recreate their outputs from the original source. |
 | `npm run fixture` | Selects real edge-case entries from the parsed JSON and writes `test/fixture.json`. |
 | `npm test` | Runs a fixture-based Excel/HTML round-trip test. |

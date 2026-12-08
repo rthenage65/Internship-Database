@@ -2,8 +2,14 @@
 
 const XLSX = require('xlsx');
 const common = require('./common');
-const { FIELD_COLUMNS } = require('./json-to-excel');
+const { FIELD_COLUMNS } = require('./field-columns');
 const PAGE_TEMPLATE_PREFIX = '__PAGE_TEMPLATE__';
+
+function decodeBase64Utf8(value) {
+  const binary = atob(value);
+  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
 
 function rowObjects(workbook, sheetName) {
   const sheet = workbook.Sheets[sheetName];
@@ -120,7 +126,7 @@ function importWorkbook(workbook) {
   if (pageChunks.size && pageChunks.size !== Math.max(...pageChunks.keys())) {
     throw new Error('HTML Backup is missing one or more page-template chunks.');
   }
-  const pageHtml = pageChunks.size ? Buffer.from(pageHtmlEncoded, 'base64').toString('utf8') : '';
+  const pageHtml = pageChunks.size ? decodeBase64Utf8(pageHtmlEncoded) : '';
   const categories = categoryRows
     .map((row) => ({ code: stringValue(row['Category Code']), label: stringValue(row.Label) }))
     .filter((category) => /^cat\d+$/.test(category.code));

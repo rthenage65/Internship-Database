@@ -11,7 +11,7 @@ const common = require('../scripts/common');
 const { convertJsonToExcel } = require('../scripts/json-to-excel');
 const { convertExcelToJson } = require('../scripts/excel-to-json');
 const { convertJsonToHtml } = require('../scripts/json-to-html');
-const { startServer } = require('../scripts/server');
+const { convertWorkbook } = require('../scripts/convert-workbook');
 
 const fixturePath = path.join(__dirname, 'fixture.json');
 
@@ -81,6 +81,10 @@ test('real-entry fixture preserves rich content through Excel import and HTML ge
     sheet[`${column}${newRowNumber}`] = { t: 's', v: newValues[header] || '' };
   });
   sheet['!ref'] = `A1:${XLSX.utils.encode_col(headers.length - 1)}${newRowNumber}`;
+  const browserResult = convertWorkbook(workbook);
+  assert.equal(browserResult.summary.recordCount, fixture.records.length);
+  assert.equal(browserResult.summary.categoryCount, fixture.categories.length);
+  assert.ok(browserResult.summary.warnings.some((warning) => warning.includes('restored from the backup')));
   XLSX.writeFile(workbook, workbookPath, { compression: true });
 
   const imported = convertExcelToJson(workbookPath, importedPath);
@@ -100,47 +104,9 @@ test('real-entry fixture preserves rich content through Excel import and HTML ge
   const generated = convertJsonToHtml(importedPath, generatedPath);
   assert.equal(generated.generatedCount, imported.records.length);
   const html = fs.readFileSync(generatedPath, 'utf8');
+  assert.equal(browserResult.html, html);
   assert.ok(html.includes('data-utrans="utransform-grid-filter-select"'));
   assert.ok(html.includes('data-utrans="utransform-grid-filter"'));
   assert.ok(html.includes('href="{{f:'));
   assert.ok(html.includes('Fixture New &lt;Organization&gt;'));
-});
-
-test('browser upload endpoint returns generated HTML without saving uploads', async (t) => {
-  assert.ok(fs.existsSync(fixturePath), 'Run npm run fixture after npm run parse.');
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'internship-web-'));
-  t.after(() => fs.rmSync(tempDir, { recursive: true, force: true }));
-  const workbookPath = path.join(tempDir, 'fixture.xlsx');
-  await convertJsonToExcel(fixturePath, workbookPath);
-
-  const server = startServer({ port: 0 });
-  t.after(() => new Promise((resolve, reject) => {
-    server.close((error) => error ? reject(error) : resolve());
-  }));
-  await new Promise((resolve, reject) => {
-    server.once('listening', resolve);
-    server.once('error', reject);
-  });
-  const address = server.address();
-  const baseUrl = `http://127.0.0.1:${address.port}`;
-
-  const pageResponse = await fetch(baseUrl);
-  assert.equal(pageResponse.status, 200);
-  assert.match(await pageResponse.text(), /Your spreadsheet/);
-
-  const form = new FormData();
-  form.append('workbook', new Blob([fs.readFileSync(workbookPath)]), 'internships.xlsx');
-  const response = await fetch(`${baseUrl}/api/convert`, { method: 'POST', body: form });
-  assert.equal(response.status, 200);
-  const result = await response.json();
-  assert.equal(result.summary.recordCount, 3);
-  assert.equal(result.summary.categoryCount, 20);
-  assert.match(result.html, /data-utrans="utransform-grid-filter"/);
-  assert.match(result.html, /href="\{\{f:/);
-  assert.equal(fs.readdirSync(tempDir).filter((file) => file.endsWith('.html')).length, 0);
-
-  const invalidForm = new FormData();
-  invalidForm.append('workbook', new Blob(['not a workbook']), 'notes.txt');
-  const invalidResponse = await fetch(`${baseUrl}/api/convert`, { method: 'POST', body: invalidForm });
-  assert.equal(invalidResponse.status, 400);
 });

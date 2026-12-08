@@ -1,5 +1,8 @@
 'use strict';
 
+const XLSX = require('xlsx');
+const { convertWorkbook } = require('../scripts/convert-workbook');
+
 const form = document.querySelector('#upload-form');
 const fileInput = document.querySelector('#workbook-input');
 const dropZone = document.querySelector('#drop-zone');
@@ -17,6 +20,12 @@ function setSelectedFile(file) {
   if (!file) return;
   if (!file.name.toLowerCase().endsWith('.xlsx')) {
     showStatus('Choose an Excel workbook with the .xlsx file extension.', 'error');
+    fileInput.value = '';
+    convertButton.disabled = true;
+    return;
+  }
+  if (file.size > 15 * 1024 * 1024) {
+    showStatus('The workbook must be 15 MB or smaller.', 'error');
     fileInput.value = '';
     convertButton.disabled = true;
     return;
@@ -77,17 +86,14 @@ form.addEventListener('submit', async (event) => {
     return;
   }
 
-  const formData = new FormData();
-  formData.append('workbook', file);
   convertButton.disabled = true;
   buttonLabel.textContent = 'Building your HTML…';
   convertButton.classList.add('is-loading');
   resultPanel.hidden = true;
   showStatus('Checking your workbook and building the HTML page…', 'working');
   try {
-    const response = await fetch('/api/convert', { method: 'POST', body: formData });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'The workbook could not be converted.');
+    const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array', cellText: true });
+    const result = convertWorkbook(workbook);
 
     generatedHtml = result.html;
     htmlOutput.value = generatedHtml;
