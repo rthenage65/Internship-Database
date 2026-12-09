@@ -39,6 +39,7 @@ const TEMPLATE_FIELDS = {
     description: ['Description'],
     projects: ['Projects / Learning Objectives'],
     qualifications: ['Qualifications & Requirements'],
+    attachments: ['Attachments'],
     compensation: ['Compensation'],
     time: ['Time Commitment'],
     availability: ['Availability']
@@ -146,6 +147,11 @@ function firstEmail(value) {
 function cleanValue(value) {
   const text = String(value || '').trim();
   return /^(?:\.{2,}|n\/?a|none|not applicable)$/i.test(text) ? '' : text;
+}
+
+function employerFromDescription(value) {
+  const match = String(value || '').match(/(?:^|\n)\s*Employer\s*:\s*([^\n]+)/i);
+  return cleanValue(match?.[1]);
 }
 
 function yesNoAnswer(value) {
@@ -269,10 +275,15 @@ function parseSubmission(templateId, emailText) {
     if (!/^yes\b/i.test(yesNoAnswer(values.updateDecision))) {
       throw new Error('Could not determine whether the Internship Update submission requests a change.');
     }
-    result.organization = cleanValue(values.organization);
+    result.organization = cleanValue(values.organization) || employerFromDescription(values.description);
     result.website = normalizeWebsite(values.website);
     result.values['Internship(s) Available'] = cleanValue(values.title);
-    result.values.Responsibilities = [values.description, values.projects, values.qualifications].map(cleanValue).filter(Boolean).join('\n\n');
+    result.values.Responsibilities = [
+      values.description,
+      values.projects,
+      values.qualifications,
+      values.attachments ? `Attachments: ${values.attachments}` : ''
+    ].map(cleanValue).filter(Boolean).join('\n\n');
     result.values.Compensation = cleanValue(values.compensation);
     result.values.Training = [values.time, values.availability].map(cleanValue).filter(Boolean).join('; ');
     result.values.Contact = [

@@ -74,6 +74,54 @@ Audit and update information in our data system.
   assert.equal(update.values['Internship(s) Available'], 'Data Auditing Intern');
   assert.equal(update.values.Responsibilities, 'Audit and update information in our data system.');
 
+  const ccnUpdate = parseSubmission('update', `Contact Information
+Name
+Genevieve Brown
+Phone Number
+385-743-0114
+Email Address
+[director@ccnsslc.com](mailto:director@ccnsslc.com)
+Internship InformationDo you need to update information on your internship posting?
+Yes
+Point of Contact Name
+Genevieve Brown
+Email for Inquiries
+[director@ccnsslc.com](mailto:director@ccnsslc.com)
+Phone Number
+385-743-0114
+Preferred Form of Contact
+Email
+Internship Title
+Early Childhood Education Intern
+Website Link
+ccnsslc.com
+Description
+Employer: Community Cooperative Nature School (CCNS)
+Position: Early Childhood Education Intern
+
+Background: CCNS is a nonprofit preschool.
+
+Internship: The intern will assist the lead teacher.
+
+Pay: This is an unpaid internship.
+
+To Apply: Send resume and cover letter to director@ccnsslc.com
+Compensation
+Unpaid
+Time Commitment
+6-15
+Availability
+Semester or School Year
+Attachments: CCNS Internship Job Description (1).pdf (152 Kb.): [https://utah.tfaforms.net/uploads/get/ccns-job-description.pdf](https://utah.tfaforms.net/uploads/get/ccns-job-description.pdf)`);
+  assert.equal(ccnUpdate.organization, 'Community Cooperative Nature School (CCNS)');
+  assert.equal(ccnUpdate.website, 'https://ccnsslc.com');
+  assert.equal(ccnUpdate.email, 'director@ccnsslc.com');
+  assert.equal(ccnUpdate.values['Internship(s) Available'], 'Early Childhood Education Intern');
+  assert.ok(ccnUpdate.values.Responsibilities.startsWith('Employer: Community Cooperative Nature School (CCNS)'));
+  assert.ok(ccnUpdate.values.Responsibilities.includes('To Apply: Send resume and cover letter to director@ccnsslc.com'));
+  assert.ok(ccnUpdate.values.Responsibilities.includes('Attachments: CCNS Internship Job Description (1).pdf (152 Kb.): https://utah.tfaforms.net/uploads/get/ccns-job-description.pdf'));
+  assert.equal(ccnUpdate.values.Training, '6-15; Semester or School Year');
+
   const community = parseSubmission('community', `Your Name
 Zoie Arnold
 Business Name

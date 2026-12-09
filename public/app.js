@@ -220,10 +220,20 @@ dani.rodriguez@thrivesot.org
 Internship Information
 Do you need to update information on your internship posting?
 Yes
-Internship Title
-Data Auditing Intern
 Description
-The Data Auditing Intern will work specifically on the auditing of Thrive data...`,
+Employer: Community Cooperative Nature School (CCNS)
+Position: Early Childhood Education Intern
+
+Internship: The intern will assist the lead teacher...
+
+To Apply: Send resume and cover letter to director@ccnsslc.com
+Compensation
+Unpaid
+Time Commitment
+6-15
+Availability
+Semester or School Year
+Attachments: CCNS Internship Job Description (1).pdf ...`,
     note: 'Copy the form answers from “Contact Information” through the last answer. Select Yes/No from the update question.'
   },
   database: {
