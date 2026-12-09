@@ -4,15 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f6f2">
-    <meta name="description" content="Turn your edited internship spreadsheet into ready-to-publish university HTML.">
-    <title>Internship listings · HTML publisher</title>
+    <meta name="description" content="An unofficial tool for the LAS internships database at the University of Utah.">
+    <title>LAS Internships Database · Unofficial Tool</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="stylesheet" href="./styles.css">
     <script src="./app.js" defer></script>
   </head>
   <body>
     <div class="page-shell">
       <header class="topbar">
-        <a class="brand" href="./" aria-label="Internship Listings Publisher home">
+        <a class="brand" href="./" aria-label="LAS Internships Database unofficial tool home">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 32 32" fill="none">
               <rect x="3" y="5" width="26" height="22" rx="6" stroke="currentColor" stroke-width="1.8"/>
@@ -20,7 +21,7 @@
               <circle cx="23" cy="21" r="4" fill="#c6ef73" stroke="#1b332d" stroke-width="1.4"/>
             </svg>
           </span>
-          <span class="brand-name">Internship<span>Listings</span></span>
+          <span class="brand-name">LAS<span>Internships</span></span>
         </a>
         <span class="topbar-note"><span class="status-dot"></span> Spreadsheet to website, made simple</span>
       </header>
@@ -28,7 +29,7 @@
       <main>
         <section class="hero" aria-labelledby="page-title">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="eyebrow-line"></span> INTERNSHIP DATABASE · PUBLISHER</p>
+            <p class="eyebrow"><span class="eyebrow-line"></span> LAS INTERNSHIPS DATABASE · UNOFFICIAL TOOL</p>
             <h1 id="page-title">Your spreadsheet,<br><span>ready for the web.</span></h1>
             <p class="hero-description">Upload your edited internship workbook. We’ll turn it into university-ready HTML you can copy straight into your site or download for later.</p>
             <div class="hero-proof">
@@ -120,28 +121,83 @@
           </section>
         </section>
 
+        <section class="submission-workspace" aria-labelledby="submission-title">
+          <div class="workspace-heading">
+            <div>
+              <p class="section-kicker">SUBMISSION EMAILS</p>
+              <h2 id="submission-title">Update the database from form alerts</h2>
+            </div>
+            <span class="step-indicator"><span>01</span> WORKBOOK <i></i> <span>02</span> EMAILS <i></i> <span>03</span> EXPORT</span>
+          </div>
+          <p class="submission-intro">Choose the current database workbook, queue one or more form-submission emails, then apply confident additions, updates, and removals. Processing stays in your browser.</p>
+          <div class="submission-grid">
+            <div class="submission-field">
+              <label for="submission-workbook">Current database workbook</label>
+              <input id="submission-workbook" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+              <span class="field-help">Requires the Internships, Categories, and HTML Backup sheets.</span>
+            </div>
+            <div class="submission-field">
+              <label for="submission-template">Form template (match the email subject line)</label>
+              <select id="submission-template">
+                <option value="community">Community Partner Interest Form</option>
+                <option value="update">UU - CSBS - Internships - Internship Update Form</option>
+                <option value="database">Internship Database</option>
+              </select>
+              <div id="template-guidance" class="template-guidance" aria-live="polite"></div>
+            </div>
+          </div>
+          <label class="submission-email-label" for="submission-email">Paste the email body (not the subject line)</label>
+          <textarea id="submission-email" class="submission-email" rows="12"></textarea>
+          <div class="submission-actions">
+            <span id="submission-queue-count" class="result-hint">No emails queued</span>
+            <div class="button-group">
+              <button id="queue-submission-button" class="secondary-button" type="button">Queue this email</button>
+              <button id="process-submissions-button" class="primary-button" type="button" disabled>Apply all &amp; export</button>
+            </div>
+          </div>
+          <ul id="submission-queue" class="submission-queue" aria-label="Queued emails"></ul>
+          <div id="submission-status" class="status-message" role="status" aria-live="polite" hidden></div>
+          <section id="submission-result" class="submission-result" aria-labelledby="submission-result-title" hidden>
+            <div class="result-heading">
+              <div class="result-heading-copy">
+                <span class="result-check" aria-hidden="true">✓</span>
+                <div><p class="section-kicker">EMAIL MATCHING SUMMARY</p><h3 id="submission-result-title">Match results and exports</h3></div>
+              </div>
+              <span id="submission-match-counts" class="result-stats"></span>
+            </div>
+            <ul id="submission-summary" class="submission-summary"></ul>
+            <label class="preview-label" for="submission-html-output"><span>GENERATED HTML</span></label>
+            <textarea id="submission-html-output" class="html-output" readonly spellcheck="false" aria-label="Generated HTML output"></textarea>
+            <div class="result-actions">
+              <span class="result-hint">Download the updated workbook, or copy/download the generated HTML.</span>
+              <div class="button-group">
+                <button id="submission-copy-html" class="secondary-button" type="button">Copy HTML</button>
+                <button id="submission-download-html" class="secondary-button" type="button">Download .html</button>
+                <button id="submission-download-workbook" class="download-button" type="button">Download .xlsx</button>
+              </div>
+            </div>
+          </section>
+        </section>
+
         <section class="how-section" aria-labelledby="how-title">
           <div class="how-heading">
-            <p class="section-kicker">A SIMPLE WORKFLOW</p>
-            <h2 id="how-title">From edits to <span>published.</span></h2>
-            <p>Everything you need to keep internship listings up to date, without touching code.</p>
+            <p class="section-kicker">PROCESS OVERVIEW · INFORMATION ONLY</p>
+            <h2 id="how-title">How the process works</h2>
+            <p>This is a guide, not an interactive part of the site. Use the workbook and email controls above to make updates.</p>
           </div>
           <div class="steps-grid">
             <article class="step-card">
               <span class="step-number">01</span>
-              <div class="step-icon icon-sheet" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 4h11l6 6v18H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7"/><path d="M18 4v7h7M10 16h12M10 20h12M10 24h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
               <h3>Update the workbook</h3>
               <p>Edit internship details in Excel. The backup sheet keeps original formatting and links safe.</p>
             </article>
             <article class="step-card">
               <span class="step-number">02</span>
-              <div class="step-icon icon-convert" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 11h18m0 0-5-5m5 5-5 5M26 21H8m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
               <h3>Upload &amp; convert</h3>
               <p>Choose your saved .xlsx file. We validate the records and rebuild the university page structure.</p>
             </article>
             <article class="step-card">
               <span class="step-number">03</span>
-              <div class="step-icon icon-publish" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 5h16a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7"/><path d="m11 16 3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
               <h3>Copy or download</h3>
               <p>Copy the generated HTML into your website editor, or download a file to review and publish.</p>
             </article>
@@ -153,7 +209,7 @@
           <p><strong>Good to know</strong> — To preserve existing listings and formatting, upload the workbook created by this project. Missing spreadsheet rows are restored from the backup; set <strong>Action</strong> to “Delete” to remove a listing intentionally.</p>
         </aside>
       </main>
-      <footer class="footer"><span>INTERNSHIP LISTINGS PUBLISHER</span><span>Built for careful updates.</span></footer>
+      <footer class="footer"><span>LAS INTERNSHIPS DATABASE</span><span>Unofficial tool at the University of Utah.</span></footer>
     </div>
   </body>
 </html>

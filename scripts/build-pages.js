@@ -32,6 +32,6 @@ if (result.status !== 0) process.exit(result.status || 1);
 
 const outputDirectory = path.join(root, 'dist');
 fs.mkdirSync(outputDirectory, { recursive: true });
-for (const file of ['index.html', 'styles.css']) {
+for (const file of ['index.html', 'styles.css', 'favicon.svg']) {
   fs.copyFileSync(path.join(root, 'public', file), path.join(outputDirectory, file));
 }

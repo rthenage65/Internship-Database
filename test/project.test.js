@@ -12,8 +12,153 @@ const { convertJsonToExcel } = require('../scripts/json-to-excel');
 const { convertExcelToJson } = require('../scripts/excel-to-json');
 const { convertJsonToHtml } = require('../scripts/json-to-html');
 const { convertWorkbook } = require('../scripts/convert-workbook');
+const { applySubmissions, matchSubmission, parseSubmission } = require('../scripts/submission-import');
 
 const fixturePath = path.join(__dirname, 'fixture.json');
+
+test('submission email templates parse decisions and listing details', () => {
+  const email = `Q3. Organization Name
+Utah Foundation
+
+Q4. Organization Website
+utahfoundation.org
+
+Q10. Link to website with internship or organization information
+[https://www.utahfoundation.org/internships/](https://www.utahfoundation.org/internships/)
+
+Q5. Contact First Name
+Christopher
+
+Q6. Contact Last Name
+Collard
+
+Q7. Contact Email
+christopher@utahfoundation.org
+
+Q8. Would your organization like to be listed in our internship host database?
+- Yes, add or maintain our listing
+
+Q17. Is your internship compensated?
+- Yes, a fixed or project-based stipend
+
+Q18. What is the hourly wage or stipend?
+$500 or $1,000
+
+Q19. Describe what the intern’s main purpose and day-to-day activities will be.
+Research interns collect and synthesize research.
+`;
+  const parsed = parseSubmission('database', email);
+  assert.equal(parsed.organization, 'Utah Foundation');
+  assert.equal(parsed.website, 'https://www.utahfoundation.org/internships/');
+  assert.equal(parsed.action, 'upsert');
+  assert.equal(parsed.values.Compensation, 'Yes, a fixed or project-based stipend: $500 or $1,000');
+  assert.equal(parsed.values.Responsibilities, 'Research interns collect and synthesize research.');
+
+  const update = parseSubmission('update', `Name
+Dani Rodriguez
+Email Address
+[dani.rodriguez@thrivesot.org](mailto:dani.rodriguez@thrivesot.org)
+Do you need to update information on your internship posting?
+Yes
+Point of Contact Name
+Dani Rodriguez
+Email for Inquiries
+dani.rodriguez@thrivesot.org
+Internship Title
+Data Auditing Intern
+Description
+Audit and update information in our data system.
+`);
+  assert.equal(update.organization, '');
+  assert.equal(update.email, 'dani.rodriguez@thrivesot.org');
+  assert.equal(update.values['Internship(s) Available'], 'Data Auditing Intern');
+  assert.equal(update.values.Responsibilities, 'Audit and update information in our data system.');
+
+  const community = parseSubmission('community', `Your Name
+Zoie Arnold
+Business Name
+Nadia LLC
+Contact Information
+nadiabehavior@gmail.com
+Major Interest Areas (choose all that apply)
+Psychology
+Sociology
+Please describe your project
+Behavior Support Intern (Unpaid Internship)`);
+  assert.equal(community.organization, 'Nadia LLC');
+  assert.equal(community.categoryLabels.join(', '), 'Psychology, Sociology');
+  assert.equal(community.values.Compensation, 'Unpaid');
+
+  const removal = parseSubmission('database', `Organization Name
+LifeLine for Youth
+Contact Email
+u11111111@utah.edu
+Would your organization like to be listed in our internship host database?
+- No, please remove our organization`);
+  assert.equal(removal.action, 'remove');
+});
+
+test('submission matching refuses tied organizations and updates matching email records', () => {
+  const submission = {
+    organization: 'Nadia LLC',
+    email: 'nadiabehavior@gmail.com',
+    website: '',
+    values: {}
+  };
+  assert.equal(matchSubmission(submission, [
+    { Organization: 'Nadia LLC', Website: '', Contact: '' },
+    { Organization: 'Nadia LLC', Website: '', Contact: '' }
+  ]).status, 'ambiguous');
+
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([
+    ['ID', 'Organization', 'Website', 'Categories', 'Internship(s) Available', 'Responsibilities', 'Training', 'Compensation', 'Address', 'Contact', 'Action', 'Missing Fields'],
+    ['stable-1', 'Nadia LLC', 'https://nadiabehavior.com', '', '', '', '', '', '', 'nadiabehavior@gmail.com', 'Keep', '']
+  ]), 'Internships');
+  XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([
+    ['Category Code', 'Label'], ['cat1', 'Psychology']
+  ]), 'Categories');
+  XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([
+    ['ID', 'Original Panel HTML', 'Baseline JSON', 'Page Template Chunk', 'Source SHA-256']
+  ]), 'HTML Backup');
+  const results = applySubmissions(workbook, [{
+    ...submission,
+    action: 'upsert',
+    values: { Responsibilities: 'Support classroom behavior strategies' },
+    categoryLabels: ['Psychology']
+  }]);
+  assert.equal(results[0].status, 'updated');
+  assert.equal(results[0].matchEvidence, 'Contact email: nadiabehavior@gmail.com');
+  const row = XLSX.utils.sheet_to_json(workbook.Sheets.Internships, { defval: '' })[0];
+  assert.equal(row.ID, 'stable-1');
+  assert.equal(row.Responsibilities, 'Support classroom behavior strategies');
+  assert.equal(row.Categories, 'cat1');
+
+  const added = applySubmissions(workbook, [{
+    action: 'upsert',
+    organization: 'New Organization',
+    website: 'https://new.example',
+    email: '',
+    values: { Responsibilities: 'A new internship project' },
+    categoryLabels: []
+  }]);
+  assert.equal(added[0].status, 'added');
+  assert.equal(added[0].matchEvidence, 'No existing row matched; added as a new listing');
+  const updatedRows = XLSX.utils.sheet_to_json(workbook.Sheets.Internships, { defval: '' });
+  assert.equal(updatedRows[1].Organization, 'New Organization');
+  assert.equal(updatedRows[1].ID, '');
+
+  const removed = applySubmissions(workbook, [{
+    action: 'remove',
+    organization: 'Nadia LLC',
+    email: '',
+    website: '',
+    values: {},
+    categoryLabels: []
+  }]);
+  assert.equal(removed[0].status, 'removed');
+  assert.equal(XLSX.utils.sheet_to_json(workbook.Sheets.Internships, { defval: '' })[0].Action, 'Delete');
+});
 
 test('real-entry fixture preserves rich content through Excel import and HTML generation', async (t) => {
   assert.ok(fs.existsSync(fixturePath), 'Run npm run fixture after npm run parse.');

@@ -1,6 +1,6 @@
 # Internship Database conversion tools
 
-This project converts the university's existing internship HTML into JSON and an editable Excel workbook, then imports workbook edits and generates updated HTML. The source file `input/original.html` is read-only for these commands and is never overwritten.
+This is an unofficial tool used for the LAS internships database at the University of Utah. It converts the database's existing internship HTML into JSON and an editable Excel workbook, then imports workbook edits and generates updated HTML. The source file `input/original.html` is read-only for these commands and is never overwritten.
 
 ## Setup
 
@@ -24,6 +24,20 @@ npm run web
 ```
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000), select the edited `.xlsx` workbook, then choose **Generate HTML**. Review the record and warning summary, and copy the result into the website editor or download `internship-listings.html`. The workbook must include the **Internships**, **Categories**, and **HTML Backup** worksheets created by `npm run export`. Workbooks up to 15 MB are processed entirely in the browser; their contents are not uploaded. The local server only serves the built static files.
+
+Run the app with `npm run web`; do not open `public/index.html` directly or serve the `public` folder as-is. The source `public/app.js` uses CommonJS modules and is bundled into browser-ready `dist/app.js` by the build step.
+
+The same page also includes **Update the database from form alerts**. Select the current project workbook, choose the email template matching the submission's form, paste the complete email, and queue each email. **Apply all & export** parses the queued submissions, updates matching records, adds new listings, or marks removal requests with `Action = Delete`. Match candidates use organization name, website domain, and contact email; uncertain/tied matches are left unchanged and reported for manual review. Download the updated `.xlsx` and generated `.html` after processing. Email and workbook contents stay in the browser.
+
+The importer supports these email subjects:
+
+| Form template | Email subject |
+| --- | --- |
+| Community Partner Interest Form | `Community Partner Interest Form` |
+| UU CSBS Internship Update | `Submission Received for UU - CSBS - Internships - Internship Update Form` |
+| Internship Database | `Internship Database` |
+
+Select the matching template, then paste the email body from the first form question through the final answer; omit the subject, sender details, and signature. The page shows a short matching example for the selected template. After applying the queue, the summary shows which existing rows matched, the organization/domain/email signal used, which submissions had no match and became new rows, and any items needing review. The database workbook has a fixed set of fields; form details are mapped into those existing columns. Only major/category labels that match a category in the workbook are assigned filter categories.
 
 ### GitHub Pages
 
