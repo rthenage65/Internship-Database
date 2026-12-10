@@ -330,10 +330,11 @@ function createPanelHtml(record) {
   const website = record.website ? ` href="${escapeHtml(record.website)}"` : '';
   const rows = STANDARD_FIELDS.map(([key, label]) => {
     const text = record.fields?.[key]?.text || '';
-    const valueHtml = text === '' ? '' : plainTextToHtml(text);
-    return `<tr><td><strong>${escapeHtml(label)}:</strong></td><td>${valueHtml}</td></tr>`;
-  }).join('');
-  return `<table class="has-filter" data-utrans="utransform-panel" data-internship-id="${escapeHtml(record.id)}"><caption>&nbsp;</caption><tbody><tr><td class="utrans-instruction utrans-edit inst-filter-terms"><strong>${terms}</strong></td></tr><tr><td class="utrans-instruction inst-panel-default">&nbsp;</td></tr><tr><td class="utrans-instruction utrans-edit inst-panel-options"><strong>light-gray</strong></td></tr><tr><td class="utrans-edit" title="Enter the panel content here."><h2 class="h4"><strong><a${website}>${organization}</a></strong></h2><table class="uu-table"><tbody>${rows}</tbody></table></td></tr></tbody></table>`;
+    if (!text.trim()) return '';
+    return `<tr><td><strong>${escapeHtml(label)}:</strong></td><td>${plainTextToHtml(text)}</td></tr>`;
+  }).filter(Boolean).join('');
+  const fieldsTable = rows ? `<table class="uu-table"><tbody>${rows}</tbody></table>` : '';
+  return `<table class="has-filter" data-utrans="utransform-panel" data-internship-id="${escapeHtml(record.id)}"><caption>&nbsp;</caption><tbody><tr><td class="utrans-instruction utrans-edit inst-filter-terms"><strong>${terms}</strong></td></tr><tr><td class="utrans-instruction inst-panel-default">&nbsp;</td></tr><tr><td class="utrans-instruction utrans-edit inst-panel-options"><strong>light-gray</strong></td></tr><tr><td class="utrans-edit" title="Enter the panel content here."><h2 class="h4"><strong><a${website}>${organization}</a></strong></h2>${fieldsTable}</td></tr></tbody></table>`;
 }
 
 function ensureDir(filePath) {

@@ -26,8 +26,7 @@ function updateCategoryLabels($, categories) {
 }
 
 function panelForRecord(record) {
-  const html = record.panelHtml || common.createPanelHtml(record);
-  return common.updatePanelCategories(html, record);
+  return common.createPanelHtml(record);
 }
 
 function generateHtml(data) {
@@ -93,7 +92,7 @@ function convertJsonToHtml(jsonPath = common.JSON_PATH, htmlPath = common.HTML_P
   const result = generateHtml(common.readJson(jsonPath));
   common.ensureDir(htmlPath);
   fs.writeFileSync(htmlPath, result.output, 'utf8');
-  console.log(`Generated ${result.generatedCount} internship panel(s) using the preserved page structure.`);
+  console.log(`Generated ${result.generatedCount} consistent internship panel(s) from workbook data.`);
   console.log(`Categories: ${result.categoryCount}; links checked: ${result.validation.counts.linksChecked}; malformed links: ${result.validation.counts.malformedLinks}.`);
   return result;
 }

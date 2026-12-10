@@ -38,6 +38,18 @@ christopher@utahfoundation.org
 Q8. Would your organization like to be listed in our internship host database?
 - Yes, add or maintain our listing
 
+Q11. For which of the following semesters does your organization plan on hosting internships? Select all that apply.
+- Fall (August to December)
+
+Q12. Please specify any deadlines you have throughout the year
+October 1
+
+Q13. What is the duration of the internships you offer? Select all that apply.
+- A semester (3-4 months)
+
+Q16. How many hours can the intern work per week? Select all available options.
+- 10
+
 Q17. Is your internship compensated?
 - Yes, a fixed or project-based stipend
 
@@ -53,6 +65,8 @@ Research interns collect and synthesize research.
   assert.equal(parsed.action, 'upsert');
   assert.equal(parsed.values.Compensation, 'Yes, a fixed or project-based stipend: $500 or $1,000');
   assert.equal(parsed.values.Responsibilities, 'Research interns collect and synthesize research.');
+  assert.equal(parsed.values['Internship(s) Available'], 'Fall (August to December); A semester (3-4 months); 10; Deadlines: October 1');
+  assert.equal(parsed.values.Training, undefined);
 
   const update = parseSubmission('update', `Name
 Dani Rodriguez
@@ -116,11 +130,11 @@ Attachments: CCNS Internship Job Description (1).pdf (152 Kb.): [https://utah.tf
   assert.equal(ccnUpdate.organization, 'Community Cooperative Nature School (CCNS)');
   assert.equal(ccnUpdate.website, 'https://ccnsslc.com');
   assert.equal(ccnUpdate.email, 'director@ccnsslc.com');
-  assert.equal(ccnUpdate.values['Internship(s) Available'], 'Early Childhood Education Intern');
+  assert.equal(ccnUpdate.values['Internship(s) Available'], 'Early Childhood Education Intern\nTime commitment: 6-15\nAvailability: Semester or School Year');
   assert.ok(ccnUpdate.values.Responsibilities.startsWith('Employer: Community Cooperative Nature School (CCNS)'));
   assert.ok(ccnUpdate.values.Responsibilities.includes('To Apply: Send resume and cover letter to director@ccnsslc.com'));
   assert.ok(ccnUpdate.values.Responsibilities.includes('Attachments: CCNS Internship Job Description (1).pdf (152 Kb.): https://utah.tfaforms.net/uploads/get/ccns-job-description.pdf'));
-  assert.equal(ccnUpdate.values.Training, '6-15; Semester or School Year');
+  assert.equal(ccnUpdate.values.Training, undefined);
 
   const community = parseSubmission('community', `Your Name
 Zoie Arnold
@@ -207,6 +221,7 @@ test('submission matching refuses tied organizations and updates matching email 
   assert.equal(updatedRows[1].Organization, 'New Organization');
   assert.equal(updatedRows[1].ID, 'internship-new-001');
   assert.equal(updatedRows[1].Categories, 'cat2, cat3, cat4, cat1');
+  assert.equal(updatedRows[1].Training, '');
   const categoryRows = XLSX.utils.sheet_to_json(workbook.Sheets.Categories, { defval: '' });
   assert.equal(categoryRows.find((row) => row['Category Code'] === 'cat2').Label, 'Legal Studies');
   assert.equal(categoryRows.find((row) => row['Category Code'] === 'cat3').Label, 'Asian Studies');
@@ -228,7 +243,24 @@ test('submission matching refuses tied organizations and updates matching email 
   assert.equal(XLSX.utils.sheet_to_json(workbook.Sheets.Internships, { defval: '' })[0].Action, 'Delete');
 });
 
-test('real-entry fixture preserves rich content through Excel import and HTML generation', async (t) => {
+test('canonical card HTML omits empty field labels', () => {
+  const html = common.createPanelHtml({
+    id: 'empty-training',
+    organization: 'Example Organization',
+    website: '',
+    categoryCodes: [],
+    fields: {
+      responsibilities: { text: 'Help the team' },
+      training: { text: '' }
+    }
+  });
+  const $ = common.loadHtml(html);
+  assert.equal($('table.uu-table tr').length, 1);
+  assert.ok(html.includes('<strong>Responsibilities:</strong>'));
+  assert.ok(!html.includes('<strong>Training:</strong>'));
+});
+
+test('real-entry fixture produces consistent cards from Excel data', async (t) => {
   assert.ok(fs.existsSync(fixturePath), 'Run npm run fixture after npm run parse.');
   const fixture = common.readJson(fixturePath);
   assert.ok(fixture.records.length >= 3);
@@ -320,6 +352,7 @@ test('real-entry fixture preserves rich content through Excel import and HTML ge
   assert.equal(browserResult.html, html);
   assert.ok(html.includes('data-utrans="utransform-grid-filter-select"'));
   assert.ok(html.includes('data-utrans="utransform-grid-filter"'));
-  assert.ok(html.includes('href="{{f:'));
+  assert.ok(html.includes('<strong>Responsibilities:</strong>'));
+  assert.ok(html.includes('Edited responsibility &lt;safe&gt; &amp; clear'));
   assert.ok(html.includes('Fixture New &lt;Organization&gt;'));
 });

@@ -352,7 +352,11 @@ function parseSubmission(templateId, emailText) {
     }
     result.organization = cleanValue(values.organization) || employerFromDescription(values.description);
     result.website = normalizeWebsite(values.website);
-    result.values['Internship(s) Available'] = cleanValue(values.title);
+    result.values['Internship(s) Available'] = [
+      cleanValue(values.title),
+      cleanValue(values.time) ? `Time commitment: ${cleanValue(values.time)}` : '',
+      cleanValue(values.availability) ? `Availability: ${cleanValue(values.availability)}` : ''
+    ].filter(Boolean).join('\n');
     result.values.Responsibilities = [
       values.description,
       values.projects,
@@ -360,7 +364,6 @@ function parseSubmission(templateId, emailText) {
       values.attachments ? `Attachments: ${values.attachments}` : ''
     ].map(cleanValue).filter(Boolean).join('\n\n');
     result.values.Compensation = cleanValue(values.compensation);
-    result.values.Training = [values.time, values.availability].map(cleanValue).filter(Boolean).join('; ');
     result.values.Contact = [
       cleanValue(values.contactName || values.name),
       firstEmail(values.contactEmail || values.email),
@@ -381,10 +384,10 @@ function parseSubmission(templateId, emailText) {
     result.values['Internship(s) Available'] = [
       cleanValue(values.semesters),
       cleanValue(values.duration),
-      cleanValue(values.hours)
+      cleanValue(values.hours),
+      cleanValue(values.deadlines) ? `Deadlines: ${cleanValue(values.deadlines)}` : ''
     ].filter(Boolean).join('; ');
     result.values.Responsibilities = [values.responsibilities, values.other].map(cleanValue).filter(Boolean).join('\n\n');
-    result.values.Training = [cleanValue(values.deadlines), cleanValue(values.duration)].filter(Boolean).join('; ');
     result.values.Compensation = [cleanValue(values.paid), cleanValue(values.rate)].filter(Boolean).join(': ').replace(/^:\s*/, '');
     result.values.Address = [cleanValue(values.locationType), cleanValue(values.location)].filter(Boolean).join(' · ');
     result.values.Contact = [contact, result.email].filter(Boolean).join(' · ');

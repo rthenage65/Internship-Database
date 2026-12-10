@@ -56,10 +56,10 @@ This creates `data/internships.json` and `output/internships.xlsx`.
 
 ### Edit and publish
 
-1. Edit the **Internships** worksheet. Keep IDs unchanged; new entries should have a blank ID. Category codes are comma-separated values such as `cat8, cat14`.
+1. Edit the **Internships** worksheet. Keep IDs unchanged; manually added entries should have a blank ID. Email-imported entries are assigned an ID automatically. Category codes are comma-separated values such as `cat8, cat14`.
 2. Empty field cells mean no information. **Missing Fields** lists the fields that were empty when the workbook was exported.
 3. Use **Action = Delete** to explicitly remove an entry. If an ID row is simply removed, import restores it from **HTML Backup** and reports that it was retained.
-4. Do not edit the **HTML Backup** sheet. It holds original panels, field baselines, and the Base64-chunked original page template required for exact round-tripping.
+4. Do not edit the **HTML Backup** sheet. It holds field baselines, record IDs, and the Base64-chunked page template used during import and HTML generation.
 5. Run:
 
 ```sh
@@ -67,7 +67,7 @@ npm run import
 npm run generate
 ```
 
-The importer matches existing records by ID, preserves the original HTML for unchanged fields, safely escapes edited text, retains untouched hyperlinks/formatting, and reports new/deleted/missing rows. The generator writes `output/updated.html`, retaining the original filter and grid structure, then checks the generated panel count.
+The importer matches existing records by ID, safely imports edited text, and reports new/deleted/missing rows. The generator rebuilds every listing card in a consistent layout from the workbook fields, omits empty fields, and safely escapes text. It retains the page's outer filter and grid structure and checks the generated panel count; original per-card HTML and formatting are not retained.
 
 ### Commands
 
@@ -87,7 +87,7 @@ Use the optional input/output path arguments for individual scripts when you nee
 
 ## Data preservation and validation
 
-The JSON stores category definitions, stable IDs, category codes, editable text and structured HTML nodes for standard fields, unrecognized rows, current and original panel HTML, and the complete original page template. Hyperlinks, mail links, formatting, and university file references such as `{{f:31450863}}` remain in the original HTML and are retained unless that specific field is edited.
+The JSON stores category definitions, stable IDs, category codes, editable text, structured field data, original panel baselines, and the page template. The HTML generator uses the spreadsheet field text to rebuild consistent cards rather than reusing original per-card HTML. Organization website links and category filters are generated from their workbook columns.
 
 The workbook contains **Internships**, **Categories**, and **HTML Backup** worksheets. Missing source values are shown in **Missing Fields** rather than replaced with invented data. The compensation column has a dropdown for common values, but free-form source text remains supported.
 
@@ -103,4 +103,4 @@ npm run fixture
 npm test
 ```
 
-The fixture includes records covering missing compensation, multiple links/paragraphs, and university file references. Tests edit a field, explicitly delete a record, add a new record, and verify that untouched HTML and links survive.
+The fixture includes records covering missing compensation, multiple links/paragraphs, and university file references. Tests edit a field, explicitly delete a record, add a new record, and verify that generated cards use the updated spreadsheet data.
