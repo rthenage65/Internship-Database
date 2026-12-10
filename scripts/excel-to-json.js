@@ -204,4 +204,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { convertExcelToJson, importWorkbook };
+module.exports = { convertExcelToJson, importWorkbook, makeNewRecord };

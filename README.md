@@ -37,7 +37,7 @@ The importer supports these email subjects:
 | UU CSBS Internship Update | `Submission Received for UU - CSBS - Internships - Internship Update Form` |
 | Internship Database | `Internship Database` |
 
-Select the matching template, then paste the email body from the first form question through the final answer; omit the subject, sender details, and signature. The page shows a short matching example for the selected template. After applying the queue, the summary shows which existing rows matched, the organization/domain/email signal used, which submissions had no match and became new rows, and any items needing review. The database workbook has a fixed set of fields; form details are mapped into those existing columns. Only major/category labels that match a category in the workbook are assigned filter categories.
+Select the matching template, then paste the email body from the first form question through the final answer; omit the subject, sender details, and signature. The page shows a short matching example for the selected template. After applying the queue, the summary shows which existing rows matched, the organization/domain/email signal used, which submissions had no match and became new rows, and any items needing review. New listings receive an `internship-new-NNN` ID and a matching HTML Backup baseline so they remain editable in later workbook updates. The database workbook has a fixed set of fields; form details are mapped into those existing columns. Supported major labels are added to the Categories sheet as needed; unrecognized labels are reported for review.
 
 ### GitHub Pages
 

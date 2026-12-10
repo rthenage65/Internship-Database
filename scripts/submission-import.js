@@ -1,6 +1,7 @@
 'use strict';
 
 const XLSX = require('xlsx');
+const { makeNewRecord } = require('./excel-to-json');
 
 const FIELD_LABELS = [
   'Internship(s) Available',
@@ -9,6 +10,41 @@ const FIELD_LABELS = [
   'Compensation',
   'Address',
   'Contact'
+];
+
+const SUPPORTED_MAJORS = [
+  'Asian Studies',
+  'Communication',
+  'English',
+  'Ethnic, Gender & Disability Studies',
+  'History',
+  'International Studies',
+  'Latin American Studies',
+  'Linguistics',
+  'Philosophy',
+  'World Languages & Cultures',
+  'Writing and Rhetoric Studies',
+  'Legal Studies',
+  'Atmospheric Sciences',
+  'Biological Sciences',
+  'Chemistry',
+  'Geology and Geophysics',
+  'Mathematics',
+  'Metallurgical Engineering',
+  'Mining Engineering',
+  'Physics and Astronomy',
+  'Aerospace Studies',
+  'Anthropology',
+  'Economics',
+  'Environment, Society & Sustainability',
+  'Family & Consumer Studies',
+  'Geography',
+  'Military Science',
+  'Naval Science',
+  'Political Science',
+  'Psychology',
+  'Sociology',
+  'School of Public Affairs'
 ];
 
 const GENERIC_EMAIL_DOMAINS = new Set([
@@ -86,7 +122,7 @@ function decodeEmailMarkup(value) {
 }
 
 function normalizeLabel(value) {
-  return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return String(value || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
 function extractFields(templateId, emailText) {
@@ -147,6 +183,45 @@ function firstEmail(value) {
 function cleanValue(value) {
   const text = String(value || '').trim();
   return /^(?:\.{2,}|n\/?a|none|not applicable)$/i.test(text) ? '' : text;
+}
+
+function parseMajorLabels(value) {
+  const majorByKey = new Map(SUPPORTED_MAJORS.map((label) => [normalizeLabel(label), label]));
+  const lines = String(value || '').split('\n')
+    .map((line) => line.replace(/^\s*[-*•]\s*/, '').trim())
+    .filter(Boolean);
+  const labels = [];
+  let pending = '';
+  const append = (label) => {
+    const key = normalizeLabel(label);
+    if (majorByKey.has(key)) labels.push(majorByKey.get(key));
+    else if (label) labels.push(label);
+  };
+
+  for (const line of lines) {
+    const candidate = [pending, line].filter(Boolean).join(' ');
+    const candidateKey = normalizeLabel(candidate);
+    if (majorByKey.has(candidateKey)) {
+      labels.push(majorByKey.get(candidateKey));
+      pending = '';
+    } else if (SUPPORTED_MAJORS.some((major) => normalizeLabel(major).startsWith(`${candidateKey} `))) {
+      pending = candidate;
+    } else if (pending) {
+      append(pending);
+      pending = '';
+      const lineKey = normalizeLabel(line);
+      if (majorByKey.has(lineKey)) labels.push(majorByKey.get(lineKey));
+      else if (SUPPORTED_MAJORS.some((major) => normalizeLabel(major).startsWith(`${lineKey} `))) pending = line;
+      else append(line);
+    } else {
+      const lineKey = normalizeLabel(line);
+      if (majorByKey.has(lineKey)) labels.push(majorByKey.get(lineKey));
+      else if (SUPPORTED_MAJORS.some((major) => normalizeLabel(major).startsWith(`${lineKey} `))) pending = line;
+      else append(line);
+    }
+  }
+  if (pending) append(pending);
+  return labels;
 }
 
 function employerFromDescription(value) {
@@ -263,7 +338,7 @@ function parseSubmission(templateId, emailText) {
     result.values.Responsibilities = project;
     result.values.Compensation = /unpaid/i.test(project) ? 'Unpaid' : '';
     result.values.Contact = [person, result.email].filter(Boolean).join(' · ');
-    result.categoryLabels = cleanValue(values.categories).split('\n').map((item) => item.replace(/^[*-]\s*/, '').trim()).filter(Boolean);
+    result.categoryLabels = parseMajorLabels(values.categories);
     if (!result.organization) throw new Error('The Community Partner email is missing Business Name.');
     if (!project) result.warnings.push('No project description was found in the email.');
   } else if (templateId === 'update') {
@@ -313,7 +388,7 @@ function parseSubmission(templateId, emailText) {
     result.values.Compensation = [cleanValue(values.paid), cleanValue(values.rate)].filter(Boolean).join(': ').replace(/^:\s*/, '');
     result.values.Address = [cleanValue(values.locationType), cleanValue(values.location)].filter(Boolean).join(' · ');
     result.values.Contact = [contact, result.email].filter(Boolean).join(' · ');
-    result.categoryLabels = cleanValue(values.categories).split('\n').map((item) => item.replace(/^[*-]\s*/, '').trim()).filter(Boolean);
+    result.categoryLabels = parseMajorLabels(values.categories);
   }
 
   if (!result.organization && !result.email) {
@@ -337,6 +412,39 @@ function setCell(sheet, rowIndex, columnIndex, value) {
   sheet['!ref'] = XLSX.utils.encode_range(range);
 }
 
+function nextSubmissionId(workbook) {
+  const ids = new Set([
+    ...worksheetRows(workbook).map((row) => String(row.ID || '').trim()),
+    ...XLSX.utils.sheet_to_json(workbook.Sheets['HTML Backup'], { defval: '', raw: true })
+      .map((row) => String(row.ID || '').trim())
+  ]);
+  let number = 1;
+  while (ids.has(`internship-new-${String(number).padStart(3, '0')}`)) number++;
+  return `internship-new-${String(number).padStart(3, '0')}`;
+}
+
+function appendBaseline(workbook, record) {
+  const sheet = workbook.Sheets['HTML Backup'];
+  const headers = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' })[0] || [];
+  const columns = new Map(headers.map((header, index) => [String(header).trim(), index]));
+  for (const required of ['ID', 'Original Panel HTML', 'Baseline JSON']) {
+    if (!columns.has(required)) throw new Error(`The HTML Backup worksheet is missing the "${required}" column.`);
+  }
+  const rowIndex = XLSX.utils.decode_range(sheet['!ref'] || 'A1:A1').e.r + 1;
+  setCell(sheet, rowIndex, columns.get('ID'), record.id);
+  setCell(sheet, rowIndex, columns.get('Original Panel HTML'), record.panelHtml);
+  setCell(sheet, rowIndex, columns.get('Baseline JSON'), JSON.stringify(record));
+}
+
+function appendCategory(sheet, columns, code, label) {
+  const rowIndex = XLSX.utils.decode_range(sheet['!ref'] || 'A1:B1').e.r + 1;
+  setCell(sheet, rowIndex, columns.get('Category Code'), code);
+  setCell(sheet, rowIndex, columns.get('Label'), label);
+  if (sheet['!autofilter']) {
+    sheet['!autofilter'].ref = `A1:${XLSX.utils.encode_col(Math.max(...columns.values()))}${rowIndex + 1}`;
+  }
+}
+
 function applySubmissions(workbook, submissions) {
   const sheet = workbook.Sheets.Internships;
   if (!sheet) throw new Error('Workbook is missing the "Internships" worksheet.');
@@ -345,11 +453,39 @@ function applySubmissions(workbook, submissions) {
   }
   const headerRow = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' })[0] || [];
   const columns = new Map(headerRow.map((header, index) => [String(header).trim(), index]));
-  for (const required of ['Organization', 'Website', 'Categories', ...FIELD_LABELS, 'Action']) {
+  for (const required of ['ID', 'Organization', 'Website', 'Categories', ...FIELD_LABELS, 'Action']) {
     if (!columns.has(required)) throw new Error(`The Internships worksheet is missing the "${required}" column.`);
   }
-  const categoryRows = XLSX.utils.sheet_to_json(workbook.Sheets.Categories, { defval: '', raw: true });
+  const categorySheet = workbook.Sheets.Categories;
+  const categoryHeaders = XLSX.utils.sheet_to_json(categorySheet, { header: 1, defval: '' })[0] || [];
+  const categoryColumns = new Map(categoryHeaders.map((header, index) => [String(header).trim(), index]));
+  for (const required of ['Category Code', 'Label']) {
+    if (!categoryColumns.has(required)) throw new Error(`The Categories worksheet is missing the "${required}" column.`);
+  }
+  const categoryRows = XLSX.utils.sheet_to_json(categorySheet, { defval: '', raw: true });
   const categoryLookup = new Map(categoryRows.map((row) => [normalizeLabel(row.Label), String(row['Category Code'] || '').trim()]));
+  const majorLookup = new Map(SUPPORTED_MAJORS.map((label) => [normalizeLabel(label), label]));
+  let nextCategoryNumber = categoryRows.reduce((max, row) => {
+    const match = String(row['Category Code'] || '').match(/^cat(\d+)$/i);
+    return match ? Math.max(max, Number(match[1])) : max;
+  }, 0) + 1;
+  const resolveCategoryCodes = (labels) => {
+    const codes = [];
+    const unknownLabels = [];
+    for (const label of labels) {
+      const key = normalizeLabel(label);
+      let code = categoryLookup.get(key);
+      if (!code && majorLookup.has(key)) {
+        const categoryLabel = majorLookup.get(key);
+        code = `cat${nextCategoryNumber++}`;
+        appendCategory(categorySheet, categoryColumns, code, categoryLabel);
+        categoryLookup.set(key, code);
+      }
+      if (code) codes.push(code);
+      else unknownLabels.push(label);
+    }
+    return { codes: [...new Set(codes)], unknownLabels };
+  };
   const results = [];
 
   for (const submission of submissions) {
@@ -404,17 +540,25 @@ function applySubmissions(workbook, submissions) {
     }
 
     if (match.status === 'new') {
-      set('ID', '');
+      const id = nextSubmissionId(workbook);
       set('Action', 'Keep');
+      set('ID', id);
       set('Organization', submission.organization);
       set('Website', submission.website);
       for (const label of FIELD_LABELS) set(label, submission.values[label] || '');
-      const codes = submission.categoryLabels.map((label) => categoryLookup.get(normalizeLabel(label))).filter(Boolean);
-      set('Categories', [...new Set(codes)].join(', '));
-      const unknownLabels = submission.categoryLabels.filter((label) => !categoryLookup.has(normalizeLabel(label)));
+      const { codes, unknownLabels } = resolveCategoryCodes(submission.categoryLabels);
+      set('Categories', codes.join(', '));
+      const baseline = makeNewRecord({
+        Organization: submission.organization,
+        Website: submission.website,
+        Categories: codes.join(', '),
+        ...submission.values
+      }, id);
+      appendBaseline(workbook, baseline);
       results.push({
         status: 'added',
         organization: submission.organization,
+        id,
         matchEvidence: 'No existing row matched; added as a new listing',
         warnings: unknownLabels.length ? [`Unrecognized major/category labels: ${unknownLabels.join(', ')}`] : []
       });
@@ -422,9 +566,8 @@ function applySubmissions(workbook, submissions) {
       if (submission.organization) set('Organization', submission.organization);
       if (submission.website) set('Website', submission.website);
       for (const label of FIELD_LABELS) set(label, submission.values[label] || '');
-      const codes = submission.categoryLabels.map((label) => categoryLookup.get(normalizeLabel(label))).filter(Boolean);
+      const { codes, unknownLabels } = resolveCategoryCodes(submission.categoryLabels);
       if (codes.length) set('Categories', [...new Set(codes)].join(', '));
-      const unknownLabels = submission.categoryLabels.filter((label) => !categoryLookup.has(normalizeLabel(label)));
       results.push({
         status: 'updated',
         organization: submission.organization || match.record.Organization,
@@ -441,6 +584,7 @@ module.exports = {
   extractFields,
   matchSubmission,
   parseSubmission,
+  parseMajorLabels,
   normalizeLabel,
   getDomain
 };

@@ -9,7 +9,7 @@ const XLSX = require('xlsx');
 const JSZip = require('jszip');
 const common = require('../scripts/common');
 const { convertJsonToExcel } = require('../scripts/json-to-excel');
-const { convertExcelToJson } = require('../scripts/excel-to-json');
+const { convertExcelToJson, importWorkbook, makeNewRecord } = require('../scripts/excel-to-json');
 const { convertJsonToHtml } = require('../scripts/json-to-html');
 const { convertWorkbook } = require('../scripts/convert-workbook');
 const { applySubmissions, matchSubmission, parseSubmission } = require('../scripts/submission-import');
@@ -129,12 +129,16 @@ Nadia LLC
 Contact Information
 nadiabehavior@gmail.com
 Major Interest Areas (choose all that apply)
+Legal
+Studies
+Family &
+Consumer Studies
 Psychology
 Sociology
 Please describe your project
 Behavior Support Intern (Unpaid Internship)`);
   assert.equal(community.organization, 'Nadia LLC');
-  assert.equal(community.categoryLabels.join(', '), 'Psychology, Sociology');
+  assert.equal(community.categoryLabels.join(', '), 'Legal Studies, Family & Consumer Studies, Psychology, Sociology');
   assert.equal(community.values.Compensation, 'Unpaid');
 
   const removal = parseSubmission('database', `Organization Name
@@ -166,8 +170,14 @@ test('submission matching refuses tied organizations and updates matching email 
   XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([
     ['Category Code', 'Label'], ['cat1', 'Psychology']
   ]), 'Categories');
+  const existingBaseline = makeNewRecord({
+    Organization: 'Nadia LLC',
+    Website: 'https://nadiabehavior.com',
+    Contact: 'nadiabehavior@gmail.com'
+  }, 'stable-1');
   XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([
-    ['ID', 'Original Panel HTML', 'Baseline JSON', 'Page Template Chunk', 'Source SHA-256']
+    ['ID', 'Original Panel HTML', 'Baseline JSON', 'Page Template Chunk', 'Source SHA-256'],
+    ['stable-1', existingBaseline.panelHtml, JSON.stringify(existingBaseline), '', '']
   ]), 'HTML Backup');
   const results = applySubmissions(workbook, [{
     ...submission,
@@ -188,13 +198,23 @@ test('submission matching refuses tied organizations and updates matching email 
     website: 'https://new.example',
     email: '',
     values: { Responsibilities: 'A new internship project' },
-    categoryLabels: []
+    categoryLabels: ['Legal Studies', 'Asian Studies', 'Family & Consumer Studies', 'Psychology']
   }]);
   assert.equal(added[0].status, 'added');
+  assert.equal(added[0].id, 'internship-new-001');
   assert.equal(added[0].matchEvidence, 'No existing row matched; added as a new listing');
   const updatedRows = XLSX.utils.sheet_to_json(workbook.Sheets.Internships, { defval: '' });
   assert.equal(updatedRows[1].Organization, 'New Organization');
-  assert.equal(updatedRows[1].ID, '');
+  assert.equal(updatedRows[1].ID, 'internship-new-001');
+  assert.equal(updatedRows[1].Categories, 'cat2, cat3, cat4, cat1');
+  const categoryRows = XLSX.utils.sheet_to_json(workbook.Sheets.Categories, { defval: '' });
+  assert.equal(categoryRows.find((row) => row['Category Code'] === 'cat2').Label, 'Legal Studies');
+  assert.equal(categoryRows.find((row) => row['Category Code'] === 'cat3').Label, 'Asian Studies');
+  assert.equal(categoryRows.find((row) => row['Category Code'] === 'cat4').Label, 'Family & Consumer Studies');
+  const backupRows = XLSX.utils.sheet_to_json(workbook.Sheets['HTML Backup'], { defval: '' });
+  const newBaseline = JSON.parse(backupRows.find((row) => row.ID === updatedRows[1].ID)['Baseline JSON']);
+  assert.equal(newBaseline.id, updatedRows[1].ID);
+  assert.equal(importWorkbook(workbook).data.records.find((record) => record.id === updatedRows[1].ID).organization, 'New Organization');
 
   const removed = applySubmissions(workbook, [{
     action: 'remove',

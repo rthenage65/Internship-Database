@@ -310,7 +310,8 @@ function submissionResultLabel(result) {
     'not-found': 'No matching row — not removed',
     'missing-organization': 'Not applied — organization could not be identified'
   };
-  return `${labels[result.status] || result.status}: ${result.organization || 'Submission'}`;
+  const identifier = result.id ? ` (${result.id})` : '';
+  return `${labels[result.status] || result.status}: ${result.organization || 'Submission'}${identifier}`;
 }
 
 submissionFileInput.addEventListener('change', () => {
