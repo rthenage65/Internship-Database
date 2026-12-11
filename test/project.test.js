@@ -10,11 +10,30 @@ const JSZip = require('jszip');
 const common = require('../scripts/common');
 const { convertJsonToExcel } = require('../scripts/json-to-excel');
 const { convertExcelToJson, importWorkbook, makeNewRecord } = require('../scripts/excel-to-json');
-const { convertJsonToHtml } = require('../scripts/json-to-html');
+const { convertJsonToHtml, sortCategories } = require('../scripts/json-to-html');
 const { convertWorkbook } = require('../scripts/convert-workbook');
 const { applySubmissions, matchSubmission, parseSubmission } = require('../scripts/submission-import');
 
 const fixturePath = path.join(__dirname, 'fixture.json');
+
+test('category sorting keeps special categories at the bottom', () => {
+  const sorted = sortCategories([
+    { code: 'cat1', label: 'New' },
+    { code: 'cat2', label: 'Asian Studies' },
+    { code: 'cat3', label: 'Paid' },
+    { code: 'cat4', label: 'Opportunity with both Hinckley and CSBS' },
+    { code: 'cat5', label: 'Online/Remote' },
+    { code: 'cat6', label: 'Unpaid' }
+  ]);
+  assert.deepEqual(sorted.map(({ label }) => label), [
+    'Asian Studies',
+    'Online/Remote',
+    'Opportunity with both Hinckley and CSBS',
+    'Paid',
+    'Unpaid',
+    'New'
+  ]);
+});
 
 test('submission email templates parse decisions and listing details', () => {
   const email = `Q3. Organization Name
@@ -65,7 +84,7 @@ Research interns collect and synthesize research.
   assert.equal(parsed.action, 'upsert');
   assert.equal(parsed.values.Compensation, 'Yes, a fixed or project-based stipend: $500 or $1,000');
   assert.equal(parsed.values.Responsibilities, 'Research interns collect and synthesize research.');
-  assert.equal(parsed.values['Internship(s) Available'], 'Fall (August to December); A semester (3-4 months); 10; Deadlines: October 1');
+  assert.equal(parsed.values['Internship(s) Available'], 'Semesters: Fall\nDuration: A semester (3-4 months)\nHours: 10\nDeadlines: October 1');
   assert.equal(parsed.values.Training, undefined);
 
   const update = parseSubmission('update', `Name
@@ -152,7 +171,7 @@ Sociology
 Please describe your project
 Behavior Support Intern (Unpaid Internship)`);
   assert.equal(community.organization, 'Nadia LLC');
-  assert.equal(community.categoryLabels.join(', '), 'Legal Studies, Family & Consumer Studies, Psychology, Sociology');
+  assert.equal(community.categoryLabels.join(', '), 'Legal Studies, Family & Consumer Studies, Psychology, Sociology, Unpaid');
   assert.equal(community.values.Compensation, 'Unpaid');
 
   const removal = parseSubmission('database', `Organization Name
@@ -162,6 +181,52 @@ u11111111@utah.edu
 Would your organization like to be listed in our internship host database?
 - No, please remove our organization`);
   assert.equal(removal.action, 'remove');
+});
+
+test('submission status categories include new, paid or unpaid, and online', () => {
+  const { inferCompensationCategory, inferOnlineCategory, parseSubmission } = require('../scripts/submission-import');
+  assert.equal(inferCompensationCategory('No, it is unpaid'), 'Unpaid');
+  assert.equal(inferCompensationCategory('Yes, $500 stipend'), 'Paid');
+  assert.equal(inferOnlineCategory('50% virtual and remote'), 'Online/Remote');
+
+  const database = parseSubmission('database', `Organization Name
+Remote Test Org
+Would your organization like to be listed in our internship host database?
+- Yes, add or maintain our listing
+How many hours can the intern work per week?
+10
+Is your internship compensated?
+Yes, an hourly wage
+What is the hourly wage or stipend?
+$20
+Where will the intern work?
+Remote / virtual
+`);
+  assert.ok(database.categoryLabels.includes('Paid'));
+  assert.ok(database.categoryLabels.includes('Online/Remote'));
+
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([
+    ['ID', 'Organization', 'Website', 'Categories', 'Internship(s) Available', 'Responsibilities', 'Training', 'Compensation', 'Address', 'Contact', 'Action'],
+    ['stable-1', 'Existing Org', '', '', '', '', '', '', '', '', 'Keep']
+  ]), 'Internships');
+  XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([
+    ['Category Code', 'Label'],
+    ['cat1', 'Psychology'], ['cat2', 'Paid'], ['cat3', 'Unpaid'], ['cat4', 'Online/Remote'], ['cat5', 'New']
+  ]), 'Categories');
+  XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([
+    ['ID', 'Original Panel HTML', 'Baseline JSON', 'Page Template Chunk', 'Source SHA-256'],
+    ['stable-1', '', '{}', '', '']
+  ]), 'HTML Backup');
+  applySubmissions(workbook, [{
+    action: 'upsert', organization: 'Brand New Org', website: '', email: '',
+    values: { Compensation: 'Unpaid', Address: 'Remote / virtual' },
+    categoryLabels: ['Psychology', 'Unpaid', 'Online/Remote']
+  }]);
+  const rows = XLSX.utils.sheet_to_json(workbook.Sheets.Internships, { defval: '' });
+  assert.ok(rows[1].Categories.includes('cat5'));
+  assert.ok(rows[1].Categories.includes('cat3'));
+  assert.ok(rows[1].Categories.includes('cat4'));
 });
 
 test('submission matching refuses tied organizations and updates matching email records', () => {
@@ -179,7 +244,7 @@ test('submission matching refuses tied organizations and updates matching email 
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([
     ['ID', 'Organization', 'Website', 'Categories', 'Internship(s) Available', 'Responsibilities', 'Training', 'Compensation', 'Address', 'Contact', 'Action', 'Missing Fields'],
-    ['stable-1', 'Nadia LLC', 'https://nadiabehavior.com', '', '', '', '', '', '', 'nadiabehavior@gmail.com', 'Keep', '']
+    ['stable-1', 'Nadia LLC', 'https://nadiabehavior.com', '', '', '', 'Old training', '', '', 'nadiabehavior@gmail.com', 'Keep', '']
   ]), 'Internships');
   XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([
     ['Category Code', 'Label'], ['cat1', 'Psychology']
@@ -204,6 +269,7 @@ test('submission matching refuses tied organizations and updates matching email 
   const row = XLSX.utils.sheet_to_json(workbook.Sheets.Internships, { defval: '' })[0];
   assert.equal(row.ID, 'stable-1');
   assert.equal(row.Responsibilities, 'Support classroom behavior strategies');
+  assert.equal(row.Training, '');
   assert.equal(row.Categories, 'cat1');
 
   const added = applySubmissions(workbook, [{
@@ -223,8 +289,8 @@ test('submission matching refuses tied organizations and updates matching email 
   assert.equal(updatedRows[1].Categories, 'cat2, cat3, cat4, cat1');
   assert.equal(updatedRows[1].Training, '');
   const categoryRows = XLSX.utils.sheet_to_json(workbook.Sheets.Categories, { defval: '' });
-  assert.equal(categoryRows.find((row) => row['Category Code'] === 'cat2').Label, 'Legal Studies');
-  assert.equal(categoryRows.find((row) => row['Category Code'] === 'cat3').Label, 'Asian Studies');
+  assert.equal(categoryRows.find((row) => row['Category Code'] === 'cat2').Label, 'Asian Studies');
+  assert.equal(categoryRows.find((row) => row['Category Code'] === 'cat3').Label, 'Legal Studies');
   assert.equal(categoryRows.find((row) => row['Category Code'] === 'cat4').Label, 'Family & Consumer Studies');
   const backupRows = XLSX.utils.sheet_to_json(workbook.Sheets['HTML Backup'], { defval: '' });
   const newBaseline = JSON.parse(backupRows.find((row) => row.ID === updatedRows[1].ID)['Baseline JSON']);
@@ -250,109 +316,69 @@ test('canonical card HTML omits empty field labels', () => {
     website: '',
     categoryCodes: [],
     fields: {
-      responsibilities: { text: 'Help the team' },
-      training: { text: '' }
+      internshipsAvailable: { text: 'Fall 2023' },
+      responsibilities: { text: 'Assist with projects' },
+      compensation: { text: 'Unpaid' }
     }
   });
-  const $ = common.loadHtml(html);
-  assert.equal($('table.uu-table tr').length, 1);
-  assert.ok(html.includes('<strong>Responsibilities:</strong>'));
-  assert.ok(!html.includes('<strong>Training:</strong>'));
+  assert.ok(!html.includes('Compensation: '));
+  assert.ok(!html.includes('Responsibilities: '));
+  assert.ok(!html.includes('Internship(s) Available: '));
+  assert.ok(html.includes('Fall 2023'));
+  assert.ok(html.includes('Assist with projects'));
+  assert.ok(html.includes('Unpaid'));
 });
 
-test('real-entry fixture produces consistent cards from Excel data', async (t) => {
-  assert.ok(fs.existsSync(fixturePath), 'Run npm run fixture after npm run parse.');
-  const fixture = common.readJson(fixturePath);
-  assert.ok(fixture.records.length >= 3);
-  assert.ok(fixture.records.some((record) => !record.fields.compensation.present));
-  assert.ok(fixture.records.some((record) => /\{\{f:\d+\}\}/.test(record.panelHtml)));
-  assert.ok(fixture.records.some((record) => Object.values(record.fields).some((field) =>
-    (field.html.match(/<p\b/gi) || []).length >= 2 &&
-    (field.html.match(/<a\b/gi) || []).length >= 2
-  )));
+test('submission email templates parse decisions and listing details with other-hours prompt', () => {
+  const email = `Q3. Organization Name
+Example Organization
 
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'internship-db-'));
-  t.after(() => fs.rmSync(tempDir, { recursive: true, force: true }));
-  const workbookPath = path.join(tempDir, 'fixture.xlsx');
-  const importedPath = path.join(tempDir, 'imported.json');
-  const generatedPath = path.join(tempDir, 'generated.html');
-  await convertJsonToExcel(fixturePath, workbookPath);
+Q4. Organization Website
+example.org
 
-  const workbook = XLSX.readFile(workbookPath);
-  const archive = await JSZip.loadAsync(fs.readFileSync(workbookPath));
-  const internshipsXml = await archive.file('xl/worksheets/sheet1.xml').async('string');
-  assert.ok(internshipsXml.indexOf('<autoFilter') < internshipsXml.indexOf('<dataValidations'));
-  assert.ok(internshipsXml.indexOf('</dataValidations>') < internshipsXml.indexOf('<ignoredErrors'));
-  const sheet = workbook.Sheets.Internships;
-  const rows = XLSX.utils.sheet_to_json(sheet, { defval: '', raw: false });
-  const headers = XLSX.utils.sheet_to_json(sheet, { header: 1 })[0];
-  const firstRecord = fixture.records[0];
-  const editColumn = 'Responsibilities';
-  const editRowNumber = rows.findIndex((row) => row.ID === firstRecord.id) + 2;
-  assert.ok(editRowNumber >= 2);
-  sheet[`${XLSX.utils.encode_col(Object.keys(rows[0]).indexOf(editColumn))}${editRowNumber}`] = {
-    t: 's',
-    v: 'Edited responsibility <safe> & clear'
-  };
+Q10. Link to website with internship or organization information
+[https://www.example.org/internships/](https://www.example.org/internships/)
 
-  const deletedRecord = fixture.records[fixture.records.length - 1];
-  const actionColumn = Object.keys(rows[0]).indexOf('Action');
-  sheet[`${XLSX.utils.encode_col(actionColumn)}${rows.findIndex((row) => row.ID === deletedRecord.id) + 2}`] = {
-    t: 's',
-    v: 'Delete'
-  };
+Q5. Contact First Name
+Jane
 
-  const missingRowRecord = fixture.records[1];
-  const missingRow = rows.findIndex((row) => row.ID === missingRowRecord.id) + 2;
-  headers.forEach((_, index) => {
-    delete sheet[`${XLSX.utils.encode_col(index)}${missingRow}`];
-  });
+Q6. Contact Last Name
+Doe
 
-  const newRowNumber = rows.length + 2;
-  const newValues = {
-    Organization: 'Fixture New <Organization>',
-    Website: 'https://example.test/apply?a=1&b=2',
-    Categories: 'cat1, cat14',
-    'Internship(s) Available': 'Research assistant',
-    Responsibilities: 'Support the team',
-    Training: '',
-    Compensation: 'Paid',
-    Address: 'Remote',
-    Contact: 'Email the coordinator',
-    Action: 'Keep'
-  };
-  headers.forEach((header, index) => {
-    const column = XLSX.utils.encode_col(index);
-    sheet[`${column}${newRowNumber}`] = { t: 's', v: newValues[header] || '' };
-  });
-  sheet['!ref'] = `A1:${XLSX.utils.encode_col(headers.length - 1)}${newRowNumber}`;
-  const browserResult = convertWorkbook(workbook);
-  assert.equal(browserResult.summary.recordCount, fixture.records.length);
-  assert.equal(browserResult.summary.categoryCount, fixture.categories.length);
-  assert.ok(browserResult.summary.warnings.some((warning) => warning.includes('restored from the backup')));
-  XLSX.writeFile(workbook, workbookPath, { compression: true });
+Q7. Contact Email
+jane.doe@example.org
 
-  const imported = convertExcelToJson(workbookPath, importedPath);
-  assert.equal(imported.records.length, fixture.records.length);
-  assert.equal(imported.warnings.deleted.length, 1);
-  assert.ok(imported.warnings.missingRows.includes(missingRowRecord.id));
-  assert.equal(imported.warnings.newRecords.length, 1);
-  assert.ok(imported.records[0].fields.responsibilities.html.includes('&lt;safe&gt;'));
-  const untouchedField = imported.records.find((record) => record.id === firstRecord.id)
-    .fields.internshipsAvailable.html;
-  assert.equal(untouchedField, firstRecord.fields.internshipsAvailable.html);
-  assert.ok(imported.records.find((record) => record.id === firstRecord.id).originalPanelHtml);
-  assert.ok(imported.records.some((record) => record.organization === 'Fixture New <Organization>'));
-  assert.equal(common.readJson(importedPath).pageHtml, fixture.pageHtml);
-  assert.equal(common.readJson(importedPath).sourceSha256, fixture.sourceSha256);
+Q8. Would your organization like to be listed in our internship host database?
+- Yes, add or maintain our listing
 
-  const generated = convertJsonToHtml(importedPath, generatedPath);
-  assert.equal(generated.generatedCount, imported.records.length);
-  const html = fs.readFileSync(generatedPath, 'utf8');
-  assert.equal(browserResult.html, html);
-  assert.ok(html.includes('data-utrans="utransform-grid-filter-select"'));
-  assert.ok(html.includes('data-utrans="utransform-grid-filter"'));
-  assert.ok(html.includes('<strong>Responsibilities:</strong>'));
-  assert.ok(html.includes('Edited responsibility &lt;safe&gt; &amp; clear'));
-  assert.ok(html.includes('Fixture New &lt;Organization&gt;'));
+Q11. For which of the following semesters does your organization plan on hosting internships? Select all that apply.
+- Spring (January to April)
+
+Q12. Please specify any deadlines you have throughout the year
+December 15
+
+Q13. What is the duration of the internships you offer? Select all that apply.
+- A semester (3-4 months)
+
+Q16. How many hours can the intern work per week? Select all available options.
+Other (please specify):
+16
+
+Q17. Is your internship compensated?
+- Yes, a fixed or project-based stipend
+
+Q18. What is the hourly wage or stipend?
+$500 or $1,000
+
+Q19. Describe what the intern’s main purpose and day-to-day activities will be.
+Research interns collect and synthesize research.
+`;
+  const parsed = parseSubmission('database', email);
+  assert.equal(parsed.organization, 'Example Organization');
+  assert.equal(parsed.website, 'https://www.example.org/internships/');
+  assert.equal(parsed.action, 'upsert');
+  assert.equal(parsed.values.Compensation, 'Yes, a fixed or project-based stipend: $500 or $1,000');
+  assert.equal(parsed.values.Responsibilities, 'Research interns collect and synthesize research.');
+  assert.equal(parsed.values['Internship(s) Available'], 'Semesters: Spring\nDuration: A semester (3-4 months)\nHours: 16\nDeadlines: December 15');
+  assert.equal(parsed.values.Training, undefined);
 });

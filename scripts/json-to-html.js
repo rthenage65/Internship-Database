@@ -2,6 +2,7 @@
 
 const fs = require('node:fs');
 const common = require('./common');
+const { SUPPORTED_MAJORS, normalizeLabel } = require('./submission-import');
 
 function updateCategoryLabels($, categories) {
   const $table = $('table[data-utrans="utransform-grid-filter-select"]').first();
@@ -23,6 +24,17 @@ function updateCategoryLabels($, categories) {
       $body.append(`<tr><td>${common.escapeHtml(category.code)}</td><td>${common.escapeHtml(category.label)}</td></tr>`);
     }
   }
+
+  const $body = $table.find('tbody').first();
+  if ($body.length) {
+    const order = new Map(categories.map((category, index) => [category.code, index]));
+    const rows = $body.children('tr').toArray().sort((left, right) => {
+      const leftCode = common.normalizeText($(left).children('td, th').eq(0).text());
+      const rightCode = common.normalizeText($(right).children('td, th').eq(0).text());
+      return (order.get(leftCode) ?? Number.MAX_SAFE_INTEGER) - (order.get(rightCode) ?? Number.MAX_SAFE_INTEGER);
+    });
+    $body.append(rows);
+  }
 }
 
 function panelForRecord(record) {
@@ -31,6 +43,7 @@ function panelForRecord(record) {
 
 function generateHtml(data) {
   if (!data.pageHtml) throw new Error('JSON data has no preserved pageHtml template.');
+  data.categories = sortCategories(data.categories || []);
   const validation = common.validateRecords(data.records || [], data.categories || []);
   if (!common.reportValidation(validation)) throw new Error('HTML generation stopped because data validation failed.');
   const $ = common.loadHtml(data.pageHtml);
@@ -97,6 +110,45 @@ function convertJsonToHtml(jsonPath = common.JSON_PATH, htmlPath = common.HTML_P
   return result;
 }
 
+function sortCategories(categories) {
+  const bottomCategoryLabels = [
+    'Online/Remote',
+    'Opportunity with Hinkley',
+    'Paid',
+    'Unpaid',
+    'New'
+  ];
+
+  const bottomRank = (label) => {
+    const normalized = normalizeLabel(label);
+    if (/^opportunity with (?:both )?(?:hinkley|hinckley)/.test(normalized)) return 1;
+    const index = bottomCategoryLabels.findIndex((bottomLabel) => {
+      const normalizedBottom = normalizeLabel(bottomLabel);
+      return normalized === normalizedBottom || normalized.startsWith(`${normalizedBottom} `);
+    });
+    return index >= 0 ? index : -1;
+  };
+
+  return [...categories].sort((left, right) => {
+    const leftBottom = bottomRank(left.label);
+    const rightBottom = bottomRank(right.label);
+    if (leftBottom >= 0 || rightBottom >= 0) {
+      if (leftBottom < 0) return -1;
+      if (rightBottom < 0) return 1;
+      return leftBottom - rightBottom;
+    }
+
+    const leftIndex = SUPPORTED_MAJORS.findIndex((major) => normalizeLabel(major) === normalizeLabel(left.label));
+    const rightIndex = SUPPORTED_MAJORS.findIndex((major) => normalizeLabel(major) === normalizeLabel(right.label));
+    if (leftIndex >= 0 || rightIndex >= 0) {
+      if (leftIndex < 0) return 1;
+      if (rightIndex < 0) return -1;
+      return leftIndex - rightIndex;
+    }
+    return left.label.localeCompare(right.label, undefined, { sensitivity: 'base' });
+  });
+}
+
 if (require.main === module) {
   try {
     convertJsonToHtml(process.argv[2], process.argv[3]);
@@ -106,4 +158,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { convertJsonToHtml, generateHtml };
+module.exports = { convertJsonToHtml, generateHtml, sortCategories };

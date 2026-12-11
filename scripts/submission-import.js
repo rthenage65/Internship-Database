@@ -181,7 +181,7 @@ function firstEmail(value) {
 }
 
 function cleanValue(value) {
-  const text = String(value || '').trim();
+  const text = String(value || '').replace(/^\s*[-*•]\s*/, '').trim();
   return /^(?:\.{2,}|n\/?a|none|not applicable)$/i.test(text) ? '' : text;
 }
 
@@ -339,6 +339,8 @@ function parseSubmission(templateId, emailText) {
     result.values.Compensation = /unpaid/i.test(project) ? 'Unpaid' : '';
     result.values.Contact = [person, result.email].filter(Boolean).join(' · ');
     result.categoryLabels = parseMajorLabels(values.categories);
+    appendCategoryLabel(result.categoryLabels, inferCompensationCategory(result.values.Compensation));
+    appendCategoryLabel(result.categoryLabels, inferOnlineCategory(project, values.categories));
     if (!result.organization) throw new Error('The Community Partner email is missing Business Name.');
     if (!project) result.warnings.push('No project description was found in the email.');
   } else if (templateId === 'update') {
@@ -357,11 +359,15 @@ function parseSubmission(templateId, emailText) {
       cleanValue(values.time) ? `Time commitment: ${cleanValue(values.time)}` : '',
       cleanValue(values.availability) ? `Availability: ${cleanValue(values.availability)}` : ''
     ].filter(Boolean).join('\n');
+    const decodedEmail = decodeEmailMarkup(emailText);
+    const attachmentLine = String(emailText).match(/(?:^|\n)\s*Attachments?\s*:[^\n]+/i)?.[0] || '';
+    const decodedAttachment = decodeEmailMarkup(attachmentLine);
+    const attachments = cleanValue(decodedAttachment.replace(/^\s*Attachments?\s*:\s*/i, '')) || cleanValue(values.attachments);
     result.values.Responsibilities = [
       values.description,
       values.projects,
       values.qualifications,
-      values.attachments ? `Attachments: ${values.attachments}` : ''
+      attachments ? `Attachments: ${attachments}` : ''
     ].map(cleanValue).filter(Boolean).join('\n\n');
     result.values.Compensation = cleanValue(values.compensation);
     result.values.Contact = [
@@ -370,6 +376,8 @@ function parseSubmission(templateId, emailText) {
       cleanValue(values.contactPhone || values.phone),
       cleanValue(values.contactPreference)
     ].filter(Boolean).join(' · ');
+    appendCategoryLabel(result.categoryLabels, inferCompensationCategory(result.values.Compensation));
+    appendCategoryLabel(result.categoryLabels, inferOnlineCategory(values.description, values.projects, values.qualifications, values.website, values.availability));
   } else {
     const decision = yesNoAnswer(values.listingDecision);
     if (/^no\b/i.test(decision)) {
@@ -382,16 +390,18 @@ function parseSubmission(templateId, emailText) {
     if (!result.organization) throw new Error('The Internship Database email is missing Organization Name.');
     const contact = [cleanValue(values.firstName), cleanValue(values.lastName)].filter(Boolean).join(' ');
     result.values['Internship(s) Available'] = [
-      cleanValue(values.semesters),
-      cleanValue(values.duration),
-      cleanValue(values.hours),
+      normalizeSemesters(values.semesters).length ? `Semesters: ${normalizeSemesters(values.semesters).join(', ')}` : '',
+      cleanValue(values.duration) ? `Duration: ${cleanValue(values.duration)}` : '',
+      normalizeHours(values.hours) ? `Hours: ${normalizeHours(values.hours)}` : '',
       cleanValue(values.deadlines) ? `Deadlines: ${cleanValue(values.deadlines)}` : ''
-    ].filter(Boolean).join('; ');
+    ].filter(Boolean).join('\n');
     result.values.Responsibilities = [values.responsibilities, values.other].map(cleanValue).filter(Boolean).join('\n\n');
     result.values.Compensation = [cleanValue(values.paid), cleanValue(values.rate)].filter(Boolean).join(': ').replace(/^:\s*/, '');
     result.values.Address = [cleanValue(values.locationType), cleanValue(values.location)].filter(Boolean).join(' · ');
     result.values.Contact = [contact, result.email].filter(Boolean).join(' · ');
     result.categoryLabels = parseMajorLabels(values.categories);
+    appendCategoryLabel(result.categoryLabels, inferCompensationCategory(result.values.Compensation));
+    appendCategoryLabel(result.categoryLabels, inferOnlineCategory(values.locationType, values.location, values.responsibilities, values.other, values.semesters));
   }
 
   if (!result.organization && !result.email) {
@@ -473,9 +483,19 @@ function applySubmissions(workbook, submissions) {
     return match ? Math.max(max, Number(match[1])) : max;
   }, 0) + 1;
   const resolveCategoryCodes = (labels) => {
+    const labelsBySupportedOrder = [...labels].sort((left, right) => {
+      const leftIndex = SUPPORTED_MAJORS.findIndex((major) => normalizeLabel(major) === normalizeLabel(left));
+      const rightIndex = SUPPORTED_MAJORS.findIndex((major) => normalizeLabel(major) === normalizeLabel(right));
+      if (leftIndex >= 0 || rightIndex >= 0) {
+        if (leftIndex < 0) return 1;
+        if (rightIndex < 0) return -1;
+        return leftIndex - rightIndex;
+      }
+      return normalizeLabel(left).localeCompare(normalizeLabel(right));
+    });
     const codes = [];
     const unknownLabels = [];
-    for (const label of labels) {
+    for (const label of labelsBySupportedOrder) {
       const key = normalizeLabel(label);
       let code = categoryLookup.get(key);
       if (!code && majorLookup.has(key)) {
@@ -529,7 +549,7 @@ function applySubmissions(workbook, submissions) {
     }
     const set = (header, value) => {
       const column = columns.get(header);
-      if (column !== undefined && value !== '') setCell(sheet, rowIndex, column, value);
+      if (column !== undefined) setCell(sheet, rowIndex, column, value);
     };
 
     if (submission.action === 'remove') {
@@ -549,7 +569,9 @@ function applySubmissions(workbook, submissions) {
       set('Organization', submission.organization);
       set('Website', submission.website);
       for (const label of FIELD_LABELS) set(label, submission.values[label] || '');
-      const { codes, unknownLabels } = resolveCategoryCodes(submission.categoryLabels);
+      const newCategoryLabels = [...submission.categoryLabels];
+      appendCategoryLabel(newCategoryLabels, 'New');
+      const { codes, unknownLabels } = resolveCategoryCodes(newCategoryLabels);
       set('Categories', codes.join(', '));
       const baseline = makeNewRecord({
         Organization: submission.organization,
@@ -570,7 +592,15 @@ function applySubmissions(workbook, submissions) {
       if (submission.website) set('Website', submission.website);
       for (const label of FIELD_LABELS) set(label, submission.values[label] || '');
       const { codes, unknownLabels } = resolveCategoryCodes(submission.categoryLabels);
-      if (codes.length) set('Categories', [...new Set(codes)].join(', '));
+      const specialCategoryNames = new Set(['paid', 'unpaid', 'online remote', 'new']);
+      const existingCodes = String(match.record.Categories || '').split(/[\s,;]+/).filter(Boolean);
+      const preservedCodes = existingCodes.filter((code) => {
+        const categoryRow = categoryRows.find((row) => String(row['Category Code'] || '').trim() === code);
+        const labelKey = normalizeLabel(categoryRow?.Label);
+        return !specialCategoryNames.has(labelKey);
+      });
+      const mergedCodes = [...new Set([...preservedCodes, ...codes])];
+      if (mergedCodes.length) set('Categories', mergedCodes.join(', '));
       results.push({
         status: 'updated',
         organization: submission.organization || match.record.Organization,
@@ -582,12 +612,56 @@ function applySubmissions(workbook, submissions) {
   return results;
 }
 
+function normalizeSemesters(value) {
+  const names = [];
+  for (const line of String(value || '').split(/\n|[,;]+/)) {
+    const match = line.replace(/^\s*[-*•]\s*/, '').match(/\b(Fall|Spring|Summer)\b/i);
+    if (!match) continue;
+    const name = match[1][0].toUpperCase() + match[1].slice(1).toLowerCase();
+    if (!names.includes(name)) names.push(name);
+  }
+  return names;
+}
+
+function normalizeHours(value) {
+  let text = cleanValue(value);
+  if (!text) return '';
+  text = text.replace(/^Other\s*\(please\s+specify\)\s*:?\s*(?:\n|\r|$)\s*/i, '').trim();
+  text = text.replace(/^Other\s*\(please\s+specify\)\s*:\s*/i, '').trim();
+  return text;
+}
+
+function inferCompensationCategory(value) {
+  const text = String(value || '').toLowerCase();
+  if (!text.trim()) return '';
+  if (/\bunpaid\b|\bno(?:,)?\s*(?:it is|pay|compensation)?\s*(?:is)?\s*unpaid\b|without (?:pay|compensation)/i.test(text)) return 'Unpaid';
+  if (/\bpaid\b|\bstipend\b|\bwage\b|\bhourly\b|[$]|\bcompensated\b|\bpaid internship\b/i.test(text)) return 'Paid';
+  return '';
+}
+
+function inferOnlineCategory(...values) {
+  const text = values.map((value) => String(value || '')).join('\n');
+  return /\b(?:online|remote|remotely|virtual|virtually|telework|work from home|hybrid)\b/i.test(text)
+    ? 'Online/Remote'
+    : '';
+}
+
+function appendCategoryLabel(labels, label) {
+  if (label && !labels.includes(label)) labels.push(label);
+}
+
 module.exports = {
+  SUPPORTED_MAJORS,
   applySubmissions,
   extractFields,
   matchSubmission,
   parseSubmission,
   parseMajorLabels,
   normalizeLabel,
-  getDomain
+  getDomain,
+  normalizeSemesters,
+  normalizeHours,
+  inferCompensationCategory,
+  inferOnlineCategory,
+  appendCategoryLabel
 };
